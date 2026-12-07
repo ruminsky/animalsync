@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ruminsky.github.io/animalsync/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ruminsky.github.io/animalsync/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ruminsky.github.io/animalsync/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ruminsky.github.io/animalsync/"/>
+  </url>
+  <url>
+    <loc>https://ruminsky.github.io/animalsync/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ruminsky.github.io/animalsync/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ruminsky.github.io/animalsync/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ruminsky.github.io/animalsync/"/>
+  </url>
+</urlset>

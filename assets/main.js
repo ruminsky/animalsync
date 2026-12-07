@@ -25,6 +25,28 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => {
 }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.reveal, .words').forEach((el) => io.observe(el));
 
+// tła doczytujemy dopiero, gdy sekcja zbliża się do ekranu
+const near = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('near'); near.unobserve(e.target); }
+}), { rootMargin: '600px 0px' });
+document.querySelectorAll('.filozofia, .band-img, .kontakt').forEach((el) => near.observe(el));
+
+// przycisk „Umów rozmowę” na telefonie: widoczny po pierwszym ekranie, schowany przy formularzu
+const sticky = document.querySelector('.sticky-cta');
+const contact = document.querySelector('.kontakt');
+if (sticky && hero && contact) {
+  let pastHero = false, atContact = false;
+  const update = () => sticky.classList.toggle('show', pastHero && !atContact);
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);
+  new IntersectionObserver(([e]) => { atContact = e.isIntersecting; update(); }).observe(contact);
+}
+
+// zdjęcie w formularzu: limit rozmiaru z komunikatem w języku strony
+document.querySelectorAll('input[type="file"][data-max]').forEach((input) => input.addEventListener('change', () => {
+  const tooBig = [...input.files].some((f) => f.size > input.dataset.max * 1048576);
+  input.setCustomValidity(tooBig ? input.dataset.msg : '');
+}));
+
 // delikatne światło podążające za kursorem na kartach
 document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermove', (e) => {
   const r = c.getBoundingClientRect();
