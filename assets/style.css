@@ -116,13 +116,14 @@ section, .band, .band-img { position: relative; }
 
 .band { padding: clamp(4rem, 9vw, 7rem) var(--pad); background: var(--dark); color: #eceeea; }
 .band-img { min-height: 60vh; display: grid; place-items: center; background: #cfd5d1 url(img/sfera.webp) center / cover; color: var(--ink); }
-.band-img::before { content: ""; position: absolute; inset: 0; background: rgba(240, 242, 239, .4); }
-.band-img .quote { position: relative; }
+/* jasna mgła za cytatem, żeby tekst nie ginął w paprociach */
+.band-img::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 50%, rgba(244, 245, 242, .86), rgba(244, 245, 242, .5) 75%, rgba(244, 245, 242, .35)); }
+.band-img .quote { position: relative; padding: 0 var(--pad); max-width: 54rem; font-weight: 400; color: #1c1f1d; font-size: clamp(1.8rem, 4vw, 3.2rem); }
 
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2.5rem; margin: 3rem 0 4.5rem; padding: 0; list-style: none; counter-reset: s; }
 .steps li { border-top: 1px solid var(--line); padding-top: 1.4rem; }
-.steps li::before { counter-increment: s; content: "0" counter(s); display: block; font-family: var(--serif); font-style: italic; font-size: 2.4rem; line-height: 1; color: var(--gold-dark); margin-bottom: .9rem; }
-.steps h3 { text-transform: uppercase; letter-spacing: .26em; font-size: .85rem; font-weight: 400; margin-bottom: .8rem; }
+.steps li::before { counter-increment: s; content: "0" counter(s); display: block; font-family: var(--serif); font-style: italic; font-size: 3rem; line-height: 1; color: var(--gold-dark); margin-bottom: .9rem; }
+.steps h3, .facts h3 { text-transform: uppercase; letter-spacing: .18em; font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 500; color: var(--ink); margin-bottom: .9rem; }
 .steps p { margin: 0; }
 
 .mozliwosci { background: #f6f7f5; }
@@ -200,7 +201,6 @@ summary::-webkit-details-marker { display: none; }
 
 /* ---------- dobrze wiedzieć ---------- */
 .facts { max-width: 46rem; margin: -1.5rem 0 4.5rem; }
-.facts h3 { text-transform: uppercase; letter-spacing: .26em; font-size: .85rem; font-weight: 400; margin-bottom: 1rem; }
 .facts ul { margin: 0; padding: 0; list-style: none; }
 .facts li { position: relative; padding-left: 1.6rem; margin-bottom: .55rem; }
 .facts li::before { content: ""; position: absolute; left: 0; top: .75em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
