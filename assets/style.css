@@ -207,6 +207,7 @@ summary::-webkit-details-marker { display: none; }
 
 /* ---------- przyciski rezerwacji ---------- */
 .hero .hero-cta { margin-top: 2.6rem; }
+.hero .hero-kicker { color: var(--gold); font-size: clamp(.68rem, .85vw, .8rem); letter-spacing: .32em; margin-bottom: 1.6rem; }
 .sticky-cta { display: none; }
 @media (max-width: 960px) {
   .sticky-cta {
@@ -240,7 +241,8 @@ summary::-webkit-details-marker { display: none; }
 .blur-in { animation: blurIn 1.6s cubic-bezier(.2, .7, .2, 1) .3s both; }
 .blur-in.d2 { animation-delay: .9s; }
 .blur-in.d3 { animation-delay: 1.4s; }
-@keyframes blurIn { from { opacity: 0; filter: blur(14px); transform: translateY(14px); } }
+/* bez filter: blur — rozmycie nie jest liczone przez kartę graficzną i spowalnia pierwszy ekran */
+@keyframes blurIn { from { opacity: 0; transform: translateY(14px); } }
 
 .nav a:not(.btn) { position: relative; }
 .nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: .3em; bottom: -.45em; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s; }
