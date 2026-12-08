@@ -29,7 +29,7 @@ document.querySelectorAll('.reveal, .words').forEach((el) => io.observe(el));
 const near = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add('near'); near.unobserve(e.target); }
 }), { rootMargin: '600px 0px' });
-document.querySelectorAll('.filozofia, .band-img, .kontakt').forEach((el) => near.observe(el));
+document.querySelectorAll('.band-img').forEach((el) => near.observe(el));
 
 // przycisk „Umów rozmowę” na telefonie: widoczny po pierwszym ekranie, schowany przy formularzu
 const sticky = document.querySelector('.sticky-cta');
