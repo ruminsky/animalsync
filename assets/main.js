@@ -53,3 +53,8 @@ document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermov
   c.style.setProperty('--x', `${e.clientX - r.left}px`);
   c.style.setProperty('--y', `${e.clientY - r.top}px`);
 }));
+
+// przycisk przy usłudze lub bonie od razu wybiera ją w formularzu
+document.querySelectorAll('[data-sesja]').forEach((a) => a.addEventListener('click', () => {
+  const s = document.querySelector('.form select'); if (s) s.value = a.dataset.sesja;
+}));
