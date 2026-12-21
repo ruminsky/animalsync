@@ -25,12 +25,6 @@ const io = new IntersectionObserver((entries) => entries.forEach((e) => {
 }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.reveal, .words').forEach((el) => io.observe(el));
 
-// tła doczytujemy dopiero, gdy sekcja zbliża się do ekranu
-const near = new IntersectionObserver((entries) => entries.forEach((e) => {
-  if (e.isIntersecting) { e.target.classList.add('near'); near.unobserve(e.target); }
-}), { rootMargin: '600px 0px' });
-document.querySelectorAll('.band-img').forEach((el) => near.observe(el));
-
 // przycisk „Umów rozmowę” na telefonie: widoczny po pierwszym ekranie, schowany przy formularzu
 const sticky = document.querySelector('.sticky-cta');
 const contact = document.querySelector('.kontakt');
@@ -58,3 +52,7 @@ document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermov
 document.querySelectorAll('[data-sesja]').forEach((a) => a.addEventListener('click', () => {
   const s = document.querySelector('.form select'); if (s) s.value = a.dataset.sesja;
 }));
+
+// podstrony usług: ?sesja=… wybiera sesję w formularzu
+const qs = new URLSearchParams(location.search).get('sesja');
+if (qs) { const s = document.querySelector('.form select'); if (s) s.value = qs; }
