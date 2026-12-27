@@ -417,3 +417,16 @@ body:has(.site-header.open) { overflow: hidden; }
   .kontakt .col { max-width: none; padding: 1.5rem 1.3rem; background: rgba(250, 247, 240, .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .6); border-radius: 6px; box-shadow: 0 24px 50px -24px rgba(20, 25, 20, .45); }
   .sticky-cta { font-size: .75rem; padding: .75em 1.7em; }
 }
+
+/* podstrony sesji: rytm tekstu (tylko znaczniki, które zachowuje edytor panelu) */
+.service main > p, .service main li { line-height: 1.85; }
+.service .service-img + p { font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.42rem); line-height: 1.6; color: var(--ink); margin-bottom: 1.8rem; }
+.service main blockquote { margin: 2.2rem 0; padding: .2rem 0 .2rem 1.4rem; border-left: 2px solid var(--gold); }
+.service main blockquote p { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.45; color: var(--gold-dark); margin: 0; }
+.service main h3 { font-size: 1.12rem; font-weight: 500; line-height: 1.6; color: var(--ink); background: rgba(201, 164, 106, .14); border-radius: 4px; padding: 1rem 1.2rem; margin: 2rem 0; }
+.service main strong { font-weight: 600; }
+.service main ul { list-style: none; padding: 0; margin: -.3rem 0 1.8rem; }
+.service main ul li { position: relative; padding: .6rem 0 .6rem 1.6rem; border-bottom: 1px solid var(--line); font-style: italic; }
+.service main ul li:last-child { border-bottom: 0; }
+.service main ul li::before { content: ""; position: absolute; left: .15rem; top: 1.4em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.service main p > em:only-child { font-family: var(--serif); font-size: 1.2rem; }
