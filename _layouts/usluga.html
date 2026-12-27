@@ -1,0 +1,51 @@
+{% assign s = site.data.oferta.sesje | where: "id", page.sesja | first %}<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ s.pl.nazwa }}{% if s.pl.akcent != blank %} {{ s.pl.akcent }}{% endif %} — ANIMALSYNC</title>
+<meta name="description" content="{{ page.opis | escape }}">
+<link rel="alternate" hreflang="pl" href="{{ s.strona_pl | remove: 'uslugi/' }}">
+<link rel="alternate" hreflang="en" href="../{{ s.strona_en }}">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="legal service">
+<header class="site-header solid">
+  <a class="brand" href="../index.html">ANIMALSYNC</a>
+  <a class="lang-m" href="../{{ s.strona_en }}" lang="en" hreflang="en">EN</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Zamknij">Menu</button>
+  <nav class="nav" id="menu" aria-label="Główne">
+    <a href="../index.html#filozofia">Filozofia</a>
+    <a href="../index.html#jak-to-dziala">Jak to działa</a>
+    <a href="../index.html#mozliwosci">Możliwości</a>
+    <a href="../index.html#o-mnie">O mnie</a>
+    <a href="../index.html#wyjasnienia">Wyjaśnienia</a>
+    <a class="btn" href="../index.html#kontakt">Kontakt</a>
+  </nav>
+</header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html#mozliwosci">← Możliwości</a></p>
+<h1>{{ s.pl.nazwa }}{% if s.pl.akcent != blank %} <span>{{ s.pl.akcent }}</span>{% endif %}</h1>
+<p class="card-lead">{{ s.pl.lead }}</p>
+<img class="service-img" src="../{{ page.zdjecie }}" alt="{{ page.alt | escape }}" width="1200" height="675" decoding="async">
+{{ content }}
+<p class="meta"><span>{{ s.czas }} · online</span><span class="price">{{ s.cena_pln }} zł</span></p>
+{% if page.dodatek %}{{ page.dodatek }}
+{% endif %}{% capture f %}{{ s.pl.formularz }} — {{ s.cena_pln }} zł{% endcapture %}<p><a class="btn btn-dark" href="../index.html?sesja={{ f | url_encode }}#kontakt">Umów tę sesję</a></p>
+</main>
+<footer class="site-footer">
+  <span>© 2026 ANIMALSYNC</span>
+  <nav aria-label="Stopka">
+    <a href="../regulamin.html">Regulamin</a>
+    <a href="../polityka-prywatnosci.html">Polityka prywatności</a>
+    <a href="https://www.facebook.com/profile.php?id=61597943396806">Facebook</a>
+    <a href="https://www.instagram.com/animal.sync/">Instagram</a>
+    <a href="../index.html">Strona główna</a>
+  </nav>
+</footer>
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

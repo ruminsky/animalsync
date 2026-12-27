@@ -1,0 +1,100 @@
+# Panel Pages CMS (app.pagescms.org) dla Kamili: ceny, sesje, Wyjaśnienia i podstrony sesji.
+media:
+  input: assets/img
+  output: assets/img
+content:
+  - name: oferta
+    label: Sesje, ceny i bony
+    type: file
+    path: _data/oferta.yml
+    format: yaml
+    fields:
+      - name: sesje
+        label: Sesje
+        type: object
+        list: true
+        fields:
+          - { name: id, type: string, hidden: true }
+          - { name: zdjecie, type: string, hidden: true }
+          - { name: strona_pl, type: string, hidden: true }
+          - { name: strona_en, type: string, hidden: true }
+          - { name: czas, label: Czas trwania, type: string, required: true }
+          - { name: cena_pln, label: Cena w zł, type: number, required: true }
+          - { name: cena_usd, label: Cena w $ (strona angielska), type: number, required: true }
+          - { name: cena_eur, label: Cena w € (strona angielska), type: number, required: true }
+          - name: pl
+            label: Po polsku
+            type: object
+            fields:
+              - { name: nazwa, label: Nazwa, type: string, required: true }
+              - { name: akcent, label: Wyróżniona końcówka nazwy (może być pusta), type: string }
+              - { name: formularz, label: Nazwa w formularzu, type: string, required: true }
+              - { name: lead, label: Jedno zdanie pod nazwą, type: text }
+          - name: en
+            label: Po angielsku
+            type: object
+            fields:
+              - { name: nazwa, label: Nazwa, type: string, required: true }
+              - { name: akcent, label: Wyróżniona końcówka nazwy (może być pusta), type: string }
+              - { name: formularz, label: Nazwa w formularzu, type: string, required: true }
+              - { name: lead, label: Jedno zdanie pod nazwą, type: text }
+      - name: bony
+        label: Bony kwotowe
+        type: object
+        list: true
+        fields:
+          - { name: pln, label: Kwota w zł, type: number, required: true }
+          - { name: usd, label: Kwota w $ (strona angielska), type: number, required: true }
+          - { name: eur, label: Kwota w € (strona angielska), type: number, required: true }
+  - name: faq
+    label: Wyjaśnienia (pytania i odpowiedzi)
+    type: file
+    path: _data/faq.yml
+    format: yaml
+    fields:
+      - name: pl
+        label: Po polsku
+        type: object
+        list: true
+        fields:
+          - { name: pytanie, label: Pytanie, type: string, required: true }
+          - { name: odpowiedz, label: Odpowiedź, type: rich-text, options: { format: html } }
+      - name: en
+        label: Po angielsku
+        type: object
+        list: true
+        fields:
+          - { name: pytanie, label: Pytanie, type: string, required: true }
+          - { name: odpowiedz, label: Odpowiedź, type: rich-text, options: { format: html } }
+  - name: uslugi
+    label: Podstrony sesji (PL)
+    type: collection
+    path: uslugi
+    filename: '{primary}.html'
+    format: yaml-frontmatter
+    subfolders: false
+    operations: false
+    fields:
+      - { name: layout, type: string, hidden: true }
+      - { name: sesja, type: string, hidden: true }
+      - { name: dodatek, type: string, hidden: true }
+      - { name: opis, label: Opis dla Google (1-2 zdania), type: text }
+      - { name: zdjecie, label: Zdjęcie, type: image }
+      - { name: alt, label: Co jest na zdjęciu (dla Google), type: string }
+      - { name: body, label: Treść, type: rich-text, options: { format: html } }
+  - name: services
+    label: Podstrony sesji (EN)
+    type: collection
+    path: en/services
+    filename: '{primary}.html'
+    format: yaml-frontmatter
+    subfolders: false
+    operations: false
+    fields:
+      - { name: layout, type: string, hidden: true }
+      - { name: sesja, type: string, hidden: true }
+      - { name: dodatek, type: string, hidden: true }
+      - { name: opis, label: Opis dla Google (1-2 zdania), type: text }
+      - { name: zdjecie, label: Zdjęcie, type: image }
+      - { name: alt, label: Co jest na zdjęciu (dla Google), type: string }
+      - { name: body, label: Treść, type: rich-text, options: { format: html } }

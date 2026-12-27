@@ -1,0 +1,3 @@
+# GitHub Pages buduje stronę Jekyllem: strony z nagłówkiem --- biorą treść z _data i _layouts,
+# reszta plików jest kopiowana bez zmian. Treści edytuje się w Pages CMS (.pages.yml).
+exclude: [README.md]

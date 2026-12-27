@@ -1,0 +1,123 @@
+# Sesje, ceny i bony. Edytowane w panelu Pages CMS.
+sesje:
+- id: sesja-na-zywo
+  zdjecie: assets/img/sesja-na-zywo.webp
+  strona_pl: uslugi/sesja-na-zywo.html
+  strona_en: en/services/live-session.html
+  czas: 60 min
+  cena_pln: 350
+  cena_usd: 120
+  cena_eur: 110
+  pl:
+    nazwa: Sesja ANIMALSYNC
+    akcent: na żywo
+    formularz: Sesja na żywo
+    lead: Rozmowa, w której uczestniczysz osobiście.
+  en:
+    nazwa: ANIMALSYNC
+    akcent: Live Session
+    formularz: Live Session
+    lead: A conversation you take part in yourself.
+- id: sesja-z-raportem
+  zdjecie: assets/img/sesja-raport.webp
+  strona_pl: uslugi/sesja-z-raportem.html
+  strona_en: en/services/session-with-report.html
+  czas: 60 min
+  cena_pln: 390
+  cena_usd: 160
+  cena_eur: 150
+  pl:
+    nazwa: Sesja ANIMALSYNC
+    akcent: z raportem
+    formularz: Sesja z raportem
+    lead: Rozmowa prowadzona bez twojego udziału, utrwalona w formie raportu.
+  en:
+    nazwa: ANIMALSYNC Session
+    akcent: with Written Report
+    formularz: Session with Written Report
+    lead: A conversation held without you, preserved in a written report.
+- id: animal-reiki
+  zdjecie: assets/img/reiki.webp
+  strona_pl: uslugi/animal-reiki.html
+  strona_en: en/services/animal-reiki.html
+  czas: 60 min
+  cena_pln: 250
+  cena_usd: 90
+  cena_eur: 80
+  pl:
+    nazwa: Animal Reiki
+    akcent: ''
+    formularz: Animal Reiki
+    lead: Praktyka, która wycisza, wzmacnia i przywraca równowagę.
+  en:
+    nazwa: Animal Reiki
+    akcent: ''
+    formularz: Animal Reiki
+    lead: A practice that calms, strengthens, and restores.
+- id: sesja-i-animal-reiki
+  zdjecie: assets/img/sesja-reiki.webp
+  strona_pl: uslugi/sesja-i-animal-reiki.html
+  strona_en: en/services/session-and-animal-reiki.html
+  czas: 60 min
+  cena_pln: 390
+  cena_usd: 150
+  cena_eur: 140
+  pl:
+    nazwa: Sesja ANIMALSYNC
+    akcent: + Animal Reiki
+    formularz: Sesja + Animal Reiki
+    lead: Rozmowa, której dalszym ciągiem staje się wsparcie.
+  en:
+    nazwa: ANIMALSYNC Session
+    akcent: + Animal Reiki
+    formularz: Session + Animal Reiki
+    lead: A conversation that continues as support.
+- id: sesja-i-kod-emocji
+  zdjecie: assets/img/kod-emocji.webp
+  strona_pl: uslugi/sesja-i-kod-emocji.html
+  strona_en: en/services/session-and-emotion-code.html
+  czas: 60 min
+  cena_pln: 500
+  cena_usd: 300
+  cena_eur: 290
+  pl:
+    nazwa: Sesja ANIMALSYNC
+    akcent: + Kod Emocji
+    formularz: Sesja + Kod Emocji
+    lead: Rozmowa, a następnie praca z emocjonalnym wymiarem doświadczeń.
+  en:
+    nazwa: ANIMALSYNC Session
+    akcent: + The Emotion Code
+    formularz: Session + The Emotion Code
+    lead: A conversation, followed by work with the emotional side of experience.
+- id: sesja-kontynuacyjna
+  zdjecie: assets/img/kontynuacja.webp
+  strona_pl: uslugi/sesja-kontynuacyjna.html
+  strona_en: en/services/follow-up-session.html
+  czas: 60 min
+  cena_pln: 350
+  cena_usd: 120
+  cena_eur: 110
+  pl:
+    nazwa: Sesja
+    akcent: kontynuacyjna
+    formularz: Sesja kontynuacyjna
+    lead: Kolejny etap tej samej rozmowy.
+  en:
+    nazwa: Follow-Up
+    akcent: Session
+    formularz: Follow-Up Session
+    lead: The next chapter of the same conversation.
+bony:
+- pln: 200
+  usd: 55
+  eur: 50
+- pln: 400
+  usd: 110
+  eur: 100
+- pln: 600
+  usd: 165
+  eur: 150
+- pln: 900
+  usd: 250
+  eur: 225
