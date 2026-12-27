@@ -108,11 +108,11 @@ section, .band { position: relative; }
 
 /* rendery klientki: zdjęcie w tle sekcji (.photo), szeroki baner otwierający sekcję (.banner), faktura (.texture) */
 .photo { position: relative; isolation: isolate; }
-.photo > .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.photo .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .filozofia::before, .banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(238, 240, 237, .4), rgba(238, 240, 237, .18) 38%, rgba(238, 240, 237, 0) 58%); }
 .banner.right::before { background: linear-gradient(270deg, rgba(238, 240, 237, .4), rgba(238, 240, 237, .18) 38%, rgba(238, 240, 237, 0) 58%); }
 .filozofia { background: #aaa39d; }
-.filozofia > .bg { object-position: right center; }
+.filozofia .bg { object-position: right center; }
 .filozofia .col { max-width: 32rem; }
 .banner { min-height: min(56.25vw, 88vh); display: flex; align-items: center; }
 .banner .wrap { width: 100%; padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
@@ -122,21 +122,13 @@ section, .band { position: relative; }
 #jak-to-dziala .bg, #how-it-unfolds .bg { object-position: right 70%; }
 .mozliwosci .bg { object-position: left top; }
 .o-mnie .bg { object-position: right center; }
-.texture > .bg { object-position: right center; }
+.texture .bg { object-position: right center; }
 .texture::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(238, 240, 237, .35); }
 /* tła sekcji to przedłużenie kolorów grafik, bez białych teł pod tekstem; sekcje odcięte bez rozmycia */
 #jak-to-dziala, #how-it-unfolds { background: #9e9591; }
 #jak-to-dziala .steps li::before, #how-it-unfolds .steps li::before { color: #4f3d20; }
 #jak-to-dziala .steps li, #how-it-unfolds .steps li { border-color: rgba(43, 46, 44, .28); }
 #jak-to-dziala .quote, #how-it-unfolds .quote { color: var(--ink); }
-@media (max-width: 900px) {
-  .photo:not(.texture):not(.finale) > .bg { position: relative; display: block; height: auto; aspect-ratio: 16 / 9; }
-  .photo:not(.texture):not(.finale)::before { display: none; }
-  .filozofia { background: #aca59f; }
-  .filozofia .wrap { padding-top: 1.5rem; }
-  .banner { display: block; min-height: 0; }
-  .banner .wrap { padding-top: 1.5rem; padding-bottom: 0; }
-}
 
 .band { padding: clamp(4rem, 9vw, 7rem) var(--pad); background: var(--dark); color: #eceeea; }
 
@@ -335,7 +327,6 @@ summary::-webkit-details-marker { display: none; }
 .steps-area::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(158, 149, 145, .6), rgba(158, 149, 145, .25) 45%, rgba(158, 149, 145, 0) 62%); }
 .steps-area .wrap { padding-top: clamp(2.5rem, 5vw, 4.5rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 @media (min-width: 901px) { .steps-area .steps { grid-template-columns: 1fr; max-width: 32rem; gap: 1.8rem; margin-top: 0; } }
-@media (max-width: 900px) { .steps-area::before { background: rgba(158, 149, 145, .66); } .steps-area .steps-bg { object-position: center 75%; } .steps-area .steps { margin-top: 0; } }
 
 /* Kontakt = ostatni ekran: grafika z grupą zwierząt, hasło u góry, formularz po lewej (szkic klientki) */
 .kontakt { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 56.25vw; background: #fdf9f0; }
@@ -351,12 +342,6 @@ summary::-webkit-details-marker { display: none; }
   .kontakt .form > label:nth-of-type(-n+2) { grid-column: auto; }
   .kontakt .form textarea { min-height: 5rem; }
 }
-@media (max-width: 900px) {
-  .kontakt { min-height: 0; }
-  .kontakt-bg img { position: relative; display: block; height: auto; aspect-ratio: 3 / 4; object-position: 50% 80%; }
-  .kontakt .vibe { position: absolute; top: 0; left: 0; right: 0; padding: 2.4rem var(--pad) 0; text-shadow: 0 0 1.2rem rgba(253, 249, 240, .95), 0 0 .4rem rgba(253, 249, 240, .8); }
-  .kontakt .col { max-width: none; background: none; border: 0; box-shadow: none; padding: 0; }
-}
 
 /* podstrony usług i link „Więcej” w kartach */
 .more-link { display: inline-block; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; margin: .2rem 0 1rem; }
@@ -368,3 +353,67 @@ summary::-webkit-details-marker { display: none; }
 .service-img { display: block; width: 100%; height: auto; margin: 0 0 2rem; }
 .service .meta { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 2rem; }
 .o-mnie .banner::before { display: none; }
+
+/* ---------- przejścia, karty i telefon (grudzień) ---------- */
+.photo picture, .kontakt-bg { display: contents; }
+
+/* pasek: rozmycie na osobnej warstwie, dzięki temu otwarte menu zakrywa cały ekran */
+.site-header.solid { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(30, 32, 31, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); opacity: 0; transition: opacity .3s; }
+.site-header.solid::before { opacity: 1; }
+.brand { position: relative; z-index: 2; }
+body:has(.site-header.open) { overflow: hidden; }
+
+/* złote przejście między sekcjami */
+.seam { position: relative; z-index: 6; height: 0; }
+.seam::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: linear-gradient(90deg, rgba(201, 164, 106, 0), rgba(201, 164, 106, .9) 18%, rgba(201, 164, 106, .9) 82%, rgba(201, 164, 106, 0)); box-shadow: 0 0 22px 2px rgba(20, 22, 20, .35); }
+.seam::after { content: ""; position: absolute; left: 50%; top: 0; width: 13px; height: 13px; transform: translate(-50%, -50%) rotate(45deg); background: #232523; border: 1px solid var(--gold); box-shadow: 0 0 0 5px rgba(35, 37, 35, .3); }
+
+/* kroki na filmie: ciemna karta z rozmyciem */
+.steps-area::before { display: none; }
+.glass { max-width: 34rem; padding: clamp(1.6rem, 3vw, 2.6rem); background: rgba(30, 32, 31, .52); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); border: 1px solid rgba(255, 255, 255, .14); border-radius: 6px; color: #e9ebe7; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .5); }
+.steps-area .glass .steps { margin: 0 0 2rem; max-width: none; }
+.glass .steps li { border-color: rgba(255, 255, 255, .22) !important; }
+.glass .steps li::before { color: var(--gold) !important; }
+.glass .steps h3 { color: #f5f4ef; }
+.glass a:not(.btn) { color: #f1dcb2; }
+.glass .cta { margin: 0; text-align: left; }
+.glass .btn-dark { border-color: var(--gold) !important; color: var(--gold) !important; }
+.glass .btn-dark:hover, .glass .btn-dark:focus-visible { background: var(--gold) !important; color: #1e1f1e !important; }
+
+/* Wyjaśnienia: jasna karta, ciemny tekst */
+.faq { background: rgba(246, 247, 245, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, .6); border-radius: 6px; padding: .4rem clamp(1.2rem, 3vw, 2.4rem) .8rem; box-shadow: 0 30px 60px -30px rgba(20, 25, 20, .35); }
+.faq details:first-of-type { border-top: 0; }
+.faq details:last-of-type { border-bottom: 0; }
+.faq summary { color: var(--ink); font-weight: 500; }
+.faq .ans { color: var(--ink); }
+
+/* O mnie: rytm tekstu */
+.o-mnie > .wrap { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.o-mnie > .wrap > * { max-width: 40rem; }
+.o-mnie > .wrap p { color: #c7cbc6; line-height: 1.9; margin-bottom: 1.3em; }
+.o-mnie > .wrap strong { color: #f3f2ec; font-weight: 600; }
+.o-mnie .about-lead { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.55 !important; color: #f3f2ec !important; }
+.o-mnie .teachers { color: var(--gold) !important; padding: .6rem 0 .6rem 1.4rem; border-left: 2px solid rgba(201, 164, 106, .6); margin: 1.6rem 0 2.2rem !important; }
+.o-mnie .about-pull { font-family: var(--serif); font-style: italic; font-size: clamp(1.35rem, 2.4vw, 1.8rem); line-height: 1.45 !important; color: var(--gold) !important; margin: 2.2rem 0 !important; }
+.o-mnie .about-close { font-size: 1.15rem; color: #eceeea !important; border-top: 1px solid rgba(255, 255, 255, .15); padding-top: 1.6rem; margin-top: 2rem; }
+
+/* telefon: zdjęcie przypięte pod tekstem, tekst na karcie przewijanej po nim */
+@media (max-width: 900px) {
+  .photo, .steps-area, .kontakt { overflow: clip; }
+  .photo .bg, .steps-area .steps-bg, .kontakt-bg img { position: sticky; inset: auto; top: 0; display: block; width: 100%; height: 100svh; aspect-ratio: auto; object-fit: cover; margin-bottom: -100svh; z-index: -2; }
+  .photo::before { display: none; }
+  .filozofia, .banner { display: block; min-height: 100svh; }
+  .filozofia > .wrap, .banner > .wrap { padding-top: 62svh; padding-bottom: 2.5rem; }
+  .filozofia .col, .banner .col { max-width: none; padding: 1.5rem 1.3rem .6rem; background: rgba(244, 242, 238, .8); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); border: 1px solid rgba(255, 255, 255, .55); border-radius: 6px; box-shadow: 0 24px 50px -24px rgba(20, 25, 20, .45); }
+  .o-mnie .banner .col { background: rgba(30, 32, 31, .55); border-color: rgba(255, 255, 255, .14); }
+  .steps-area > .wrap { padding-top: 55svh; padding-bottom: 2.5rem; }
+  .steps-area .steps-bg { object-position: center 60%; }
+  .glass { max-width: none; padding: 1.5rem 1.3rem; }
+  .wyjasnienia .bg { object-position: center; }
+  .kontakt { display: block; min-height: 0; }
+  .kontakt .vibe { position: relative; padding: 5.5rem var(--pad) 0; text-shadow: 0 0 1.2rem rgba(253, 249, 240, .95), 0 0 .4rem rgba(253, 249, 240, .8); }
+  .kontakt .wrap { padding-top: 48svh; }
+  .kontakt .col { max-width: none; padding: 1.5rem 1.3rem; background: rgba(250, 247, 240, .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .6); border-radius: 6px; box-shadow: 0 24px 50px -24px rgba(20, 25, 20, .45); }
+  .sticky-cta { font-size: .75rem; padding: .75em 1.7em; }
+}
