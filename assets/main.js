@@ -56,3 +56,18 @@ document.querySelectorAll('[data-sesja]').forEach((a) => a.addEventListener('cli
 // podstrony usług: ?sesja=… wybiera sesję w formularzu
 const qs = new URLSearchParams(location.search).get('sesja');
 if (qs) { const s = document.querySelector('.form select'); if (s) s.value = qs; }
+
+// Tło kroków „Jak to działa”: film ładuje się dopiero przy przewinięciu, bez ruchu przy „ogranicz animacje”
+const bgv = document.querySelector('.steps-bg');
+if (bgv) {
+  const pion = matchMedia('(max-width: 900px)').matches;
+  if (pion) bgv.poster = bgv.dataset.posterPion;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      bgv.src = pion ? bgv.dataset.srcPion : bgv.dataset.src;
+      bgv.play().catch(() => {});
+      o.disconnect();
+    }, { rootMargin: '300px' }).observe(bgv);
+  }
+}

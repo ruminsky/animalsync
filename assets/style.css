@@ -331,11 +331,11 @@ summary::-webkit-details-marker { display: none; }
 
 /* Jak to działa: kroki na grafice (desktop: postać po prawej, kroki w kolumnie po lewej; telefon: paproć w szkle pod welonem) */
 .steps-area { position: relative; isolation: isolate; }
-.steps-area img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right 60%; z-index: -2; }
+.steps-area .steps-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right 60%; z-index: -2; }
 .steps-area::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(158, 149, 145, .6), rgba(158, 149, 145, .25) 45%, rgba(158, 149, 145, 0) 62%); }
 .steps-area .wrap { padding-top: clamp(2.5rem, 5vw, 4.5rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 @media (min-width: 901px) { .steps-area .steps { grid-template-columns: 1fr; max-width: 32rem; gap: 1.8rem; margin-top: 0; } }
-@media (max-width: 900px) { .steps-area::before { background: rgba(158, 149, 145, .66); } .steps-area img { object-position: center 75%; } .steps-area .steps { margin-top: 0; } }
+@media (max-width: 900px) { .steps-area::before { background: rgba(158, 149, 145, .66); } .steps-area .steps-bg { object-position: center 75%; } .steps-area .steps { margin-top: 0; } }
 
 /* Kontakt = ostatni ekran: grafika z grupą zwierząt, hasło u góry, formularz po lewej (szkic klientki) */
 .kontakt { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 56.25vw; background: #fdf9f0; }
