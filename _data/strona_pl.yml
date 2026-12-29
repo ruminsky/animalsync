@@ -6,65 +6,123 @@ pierwszy_ekran:
     Tu zaczyna się jego
     rozumienie.
   pasek:
-  - Komunikacja międzygatunkowa
-  - Rozmowy ze zwierzętami na odległość
-  - Sesje indywidualne
+    - Komunikacja międzygatunkowa
+    - Rozmowy ze zwierzętami na odległość
+    - Sesje indywidualne
 filozofia:
   naglowek: Filozofia
   zdanie: Każde zwierzę ma swoje zdanie.
-  tekst: |-
-    <p>Skoro ma ciało, emocje, swój dzień i perspektywę… Ma również swoje „tak” i swoje „nie”.</p>
-    <p>Ma własny sposób przeżywania świata, własne pragnienia, obawy i przywiązania.</p>
-    <p>Można wiedzieć o zwierzętach bardzo wiele i nigdy nie poznać tego jednego, z którym dzieli się dzień i ciszę.</p>
-    <p>Komunikacja międzygatunkowa wyrasta z przekonania, że doświadczenie zwierzęcia jest równie rzeczywiste jak doświadczenie człowieka. To rozmowa, w której zwierzę zostaje wysłuchane, a jego przekaz wiernie przełożony na ludzki język.</p>
-    <p>Rozmowę prowadzi komunikator międzygatunkowy. Jego rolę najtrafniej oddaje metafora tłumacza.</p>
+  tekst: >-
+    <p>Skoro ma ciało, emocje, swój dzień i perspektywę… Ma również swoje „tak”
+    i swoje „nie”. Test.</p><p>Ma własny sposób przeżywania świata, własne
+    pragnienia, obawy i przywiązania.</p><p>Można wiedzieć o zwierzętach bardzo
+    wiele i nigdy nie poznać tego jednego, z którym dzieli się dzień i
+    ciszę.</p><p>Komunikacja międzygatunkowa wyrasta z przekonania, że
+    doświadczenie zwierzęcia jest równie rzeczywiste jak doświadczenie
+    człowieka. To rozmowa, w której zwierzę zostaje wysłuchane, a jego przekaz
+    wiernie przełożony na ludzki język.</p><p>Rozmowę prowadzi komunikator
+    międzygatunkowy. Jego rolę najtrafniej oddaje metafora tłumacza.</p>
   wyroznienie: Nie tłumacza słów.
-  tekst_dalej: |-
-    <p>Tłumacza perspektywy, która istnieje niezależnie od ludzkich interpretacji. Świata, który od zawsze toczył się obok twojego.</p>
-    <p>ANIMALSYNC tworzy miejsce, w którym zwierzę przestaje być przedmiotem domysłów i staje się rozmówcą. Wasza wspólna codzienność odsłania się wtedy z jego strony.</p>
+  tekst_dalej: >-
+    <p>Tłumacza perspektywy, która istnieje niezależnie od ludzkich
+    interpretacji. Świata, który od zawsze toczył się obok twojego.</p>
+
+    <p>ANIMALSYNC tworzy miejsce, w którym zwierzę przestaje być przedmiotem
+    domysłów i staje się rozmówcą. Wasza wspólna codzienność odsłania się wtedy
+    z jego strony.</p>
 jak_to_dziala:
   naglowek: Jak to działa
-  wstep: Rozmowa ze zwierzęciem ma charakter wielozmysłowy i nie wymaga fizycznej obecności zwierzęcia. Odbywa się na odległość, niezależnie od tego, gdzie jesteś ty i twój towarzysz.
+  wstep: >-
+    Rozmowa ze zwierzęciem ma charakter wielozmysłowy i nie wymaga fizycznej
+    obecności zwierzęcia. Odbywa się na odległość, niezależnie od tego, gdzie
+    jesteś ty i twój towarzysz.
   kroki:
-  - tytul: Wiadomość
-    opis: Każde spotkanie poprzedza krótka korespondencja prowadzona pod adresem [MAIL].
-  - tytul: Forma i termin
-    opis: Wspólnie ustalamy formę i termin rozmowy.
-  - tytul: Rozmowa
-    opis: W sesji na żywo uczestniczysz w rozmowie i współtworzysz ją razem z nami (Zoom, Google Meet, WhatsApp itp.). Sesja z raportem odbywa się bez twojego udziału, a jej przebieg otrzymujesz w formie starannie opracowanego zapisu.
+    - tytul: Wiadomość
+      opis: >-
+        Każde spotkanie poprzedza krótka korespondencja prowadzona pod adresem
+        [MAIL].
+    - tytul: Forma i termin
+      opis: Wspólnie ustalamy formę i termin rozmowy.
+    - tytul: Rozmowa
+      opis: >-
+        W sesji na żywo uczestniczysz w rozmowie i współtworzysz ją razem z nami
+        (Zoom, Google Meet, WhatsApp itp.). Sesja z raportem odbywa się bez
+        twojego udziału, a jej przebieg otrzymujesz w formie starannie
+        opracowanego zapisu.
 mozliwosci:
   naglowek: Możliwości
-  wstep: Do rozmowy prowadzą różne momenty wspólnego życia. Zachowanie, którego nie sposób zrozumieć. Nowy domownik, przeprowadzka, choroba lub starość. Decyzja, którą trzeba podjąć w imieniu zwierzęcia. Pożegnanie. A niekiedy po prostu ciekawość, kim jest istota, z którą dzieli się codzienność.
-  uwaga: Rozmowy ANIMALSYNC nie zastępują opieki lekarza weterynarii. Więcej o tym w części [WYJAŚNIENIA].
+  wstep: >-
+    Do rozmowy prowadzą różne momenty wspólnego życia. Zachowanie, którego nie
+    sposób zrozumieć. Nowy domownik, przeprowadzka, choroba lub starość.
+    Decyzja, którą trzeba podjąć w imieniu zwierzęcia. Pożegnanie. A niekiedy po
+    prostu ciekawość, kim jest istota, z którą dzieli się codzienność.
+  uwaga: >-
+    Rozmowy ANIMALSYNC nie zastępują opieki lekarza weterynarii. Więcej o tym w
+    części [WYJAŚNIENIA].
   wiedziec_naglowek: Dobrze wiedzieć
   wiedziec:
-  - 'Płatność następuje z góry: termin rezerwuję po jej otrzymaniu.'
-  - Termin możesz bezpłatnie zmienić lub odwołać najpóźniej 48 godzin przed sesją.
-  - Przed rozmową zadbaj o chwilę wyciszenia i spokojne miejsce bez hałasu.
+    - "Płatność następuje z góry: termin rezerwuję po jej otrzymaniu."
+    - >-
+      Termin możesz bezpłatnie zmienić lub odwołać najpóźniej 48 godzin przed
+      sesją.
+    - Przed rozmową zadbaj o chwilę wyciszenia i spokojne miejsce bez hałasu.
 bon:
   naglowek: Bon podarunkowy
-  tekst: Rozmowa ze zwierzęciem może być prezentem. Bon kwotowy na [KWOTY] zł wykorzystasz na dowolne sesje, a bon na wybraną sesję pokrywa całą jej cenę. Po opłaceniu zamówienia otrzymujesz spersonalizowany bon w PDF z indywidualnym kodem. Osoba obdarowana kontaktuje się ze mną, podaje kod i umawia termin; przy bonie kwotowym ewentualną różnicę dopłaca przy rezerwacji. Bon jest ważny 12 miesięcy.
+  tekst: >-
+    Rozmowa ze zwierzęciem może być prezentem. Bon kwotowy na [KWOTY] zł
+    wykorzystasz na dowolne sesje, a bon na wybraną sesję pokrywa całą jej cenę.
+    Po opłaceniu zamówienia otrzymujesz spersonalizowany bon w PDF z
+    indywidualnym kodem. Osoba obdarowana kontaktuje się ze mną, podaje kod i
+    umawia termin; przy bonie kwotowym ewentualną różnicę dopłaca przy
+    rezerwacji. Bon jest ważny 12 miesięcy.
 o_mnie:
   naglowek: O mnie
-  wstep: ANIMALSYNC powstało z fascynacji tym, co wydarza się pomiędzy człowiekiem a zwierzęciem — z tego intymnego spotkania dwóch języków opisujących ten sam świat.
-  zdanie: Rozwijało się przez lata nauki, praktyki i spotkań z osobami, które stały się moimi mentorami, poszerzając moje rozumienie komunikacji międzygatunkowej.
-  przed_nauczycielami: 'Moja intelektualna i zawodowa genealogia wyrasta z pracy i nauczania moich nauczycieli:'
-  nauczyciele: Lindy Johns · Lynn McKenzie · Amelii Kinkade · Marcina Kalinowskiego · Anety Szczepańskiej i Eleni Gkikakis.
-  tekst: |-
+  wstep: >-
+    ANIMALSYNC powstało z fascynacji tym, co wydarza się pomiędzy człowiekiem a
+    zwierzęciem — z tego intymnego spotkania dwóch języków opisujących ten sam
+    świat.
+  zdanie: >-
+    Rozwijało się przez lata nauki, praktyki i spotkań z osobami, które stały
+    się moimi mentorami, poszerzając moje rozumienie komunikacji
+    międzygatunkowej.
+  przed_nauczycielami: >-
+    Moja intelektualna i zawodowa genealogia wyrasta z pracy i nauczania moich
+    nauczycieli:
+  nauczyciele: >-
+    Lindy Johns · Lynn McKenzie · Amelii Kinkade · Marcina Kalinowskiego · Anety
+    Szczepańskiej i Eleni Gkikakis.
+  tekst: >-
     <p>Naturalnie przychodzi mi jednoczesne korzystanie z kilku metazmysłów.</p>
-    <p>Obrazy, odczucia, emocje, słowa, wspomnienia i inne wrażenia mogą pojawiać się równocześnie, a każde z nich wnosi kolejną warstwę do tego samego komunikatu.</p>
-    <p>Jest jednak jeszcze jedna linia wiedzy, która ma dla mnie szczególne znaczenie.</p>
+
+    <p>Obrazy, odczucia, emocje, słowa, wspomnienia i inne wrażenia mogą
+    pojawiać się równocześnie, a każde z nich wnosi kolejną warstwę do tego
+    samego komunikatu.</p>
+
+    <p>Jest jednak jeszcze jedna linia wiedzy, która ma dla mnie szczególne
+    znaczenie.</p>
   wyroznienie: Same zwierzęta są moimi najbardziej wyjątkowymi nauczycielami.
-  tekst_dalej: |-
-    <p>Każde z nich wnosi własny sposób postrzegania, wyrażania siebie i odnoszenia się do świata. Rozmowy z nimi wciąż doskonalą mój sposób percepcji — i przypominają mi, że prawdziwe słuchanie zaczyna się tam, gdzie kończą się założenia.</p>
-    <p>Z biegiem lat ich nauczanie stało się częścią mojego sposobu pracy — opartego na <strong>precyzji przekazu</strong>, <strong>szacunku dla autonomii zwierzęcia</strong> i <strong>odpowiedzialności</strong> za to, co zostaje przekazane człowiekowi.</p>
-  zakonczenie: Kiedy zwierzę samo nie może przekazać swoich potrzeb, doświadczeń czy granic, moją rolą jest zadbać o to, by jego komunikat wybrzmiał możliwie wiernie.
+  tekst_dalej: >-
+    <p>Każde z nich wnosi własny sposób postrzegania, wyrażania siebie i
+    odnoszenia się do świata. Rozmowy z nimi wciąż doskonalą mój sposób
+    percepcji — i przypominają mi, że prawdziwe słuchanie zaczyna się tam, gdzie
+    kończą się założenia.</p>
+
+    <p>Z biegiem lat ich nauczanie stało się częścią mojego sposobu pracy —
+    opartego na <strong>precyzji przekazu</strong>, <strong>szacunku dla
+    autonomii zwierzęcia</strong> i <strong>odpowiedzialności</strong> za to, co
+    zostaje przekazane człowiekowi.</p>
+  zakonczenie: >-
+    Kiedy zwierzę samo nie może przekazać swoich potrzeb, doświadczeń czy
+    granic, moją rolą jest zadbać o to, by jego komunikat wybrzmiał możliwie
+    wiernie.
 wyjasnienia:
   naglowek: Wyjaśnienia
 kontakt:
   haslo: Your vibe attracts your tribe
   naglowek: Kontakt
-  dopisek: Wiadomość trafi prosto na moją skrzynkę przez usługę FormSubmit. Dane służą wyłącznie do kontaktu w sprawie sesji.
+  dopisek: >-
+    Wiadomość trafi prosto na moją skrzynkę przez usługę FormSubmit. Dane służą
+    wyłącznie do kontaktu w sprawie sesji.
 przyciski:
   rozmowa: Umów rozmowę
   sesja: Umów tę sesję
@@ -73,6 +131,10 @@ przyciski:
   wyslij: Wyślij zgłoszenie
 google:
   tytul: ANIMALSYNC — komunikacja ze zwierzętami, Animal Reiki, Kod Emocji
-  opis: 'Rozmowa ze zwierzęciem na odległość: komunikacja międzygatunkowa na żywo i z raportem, Animal Reiki, Kod Emocji. Wyłącznie online. Twoje zwierzę ma głos.'
+  opis: >-
+    Rozmowa ze zwierzęciem na odległość: komunikacja międzygatunkowa na żywo i z
+    raportem, Animal Reiki, Kod Emocji. Wyłącznie online. Twoje zwierzę ma głos.
   fb_tytul: ANIMALSYNC — Twoje zwierzę ma głos
-  fb_opis: Rozmowa ze zwierzęciem na odległość. Komunikacja międzygatunkowa, Animal Reiki, Kod Emocji.
+  fb_opis: >-
+    Rozmowa ze zwierzęciem na odległość. Komunikacja międzygatunkowa, Animal
+    Reiki, Kod Emocji.
