@@ -242,7 +242,7 @@ content:
         subfolders: false
         operations: false
         site: { path: '/uslugi/{filename}' }
-        view: { primary: nazwa, fields: [zdjecie, nazwa] }
+        view: { primary: nazwa, fields: [nazwa, zdjecie] }
         fields: &podstrona
           - { name: layout, type: string, hidden: true }
           - { name: sesja, type: string, hidden: true }
@@ -262,7 +262,7 @@ content:
         subfolders: false
         operations: false
         site: { path: '/en/services/{filename}' }
-        view: { primary: nazwa, fields: [zdjecie, nazwa] }
+        view: { primary: nazwa, fields: [nazwa, zdjecie] }
         fields: *podstrona
 
   - name: pytania
