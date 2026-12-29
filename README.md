@@ -1,6 +1,6 @@
 # AnimalSync — strona www
 
-Statyczna strona (HTML + CSS + odrobina JS, bez bibliotek i bez budowania).
+Statyczna strona (HTML + CSS + odrobina JS, bez bibliotek), składana przez Jekyll na GitHub Pages.
 
 - `index.html` — wersja polska, `en/index.html` — wersja angielska
 - `regulamin.html`, `polityka-prywatnosci.html` + tłumaczenia `en/terms.html`, `en/privacy.html`
@@ -13,9 +13,7 @@ Podgląd: GitHub Pages (gałąź `main`, katalog główny).
 Formularz wysyła zgłoszenia przez FormSubmit na `info.animalsync@gmail.com`. Pierwsze wysłanie przychodzi jako
 mail aktywacyjny od FormSubmit; trzeba w nim kliknąć „Activate”. Dopiero potem zgłoszenia trafiają do skrzynki.
 
-## Start na docelowej domenie
+## Domena
 
-1. Zamień `https://ruminsky.github.io/animalsync/` na adres domeny we wszystkich plikach (`grep -rl` + `sed`).
-2. Usuń `<meta name="robots" content="noindex">` z `index.html` i `en/index.html` (strony prawne i podziękowania zostają bez indeksowania).
-3. Uzupełnij `[dane firmy]` w regulaminie i polityce — zrobione (NDG, bez NIP), dodaj link do Instagrama w Kontakcie i w danych strukturalnych (`sameAs`).
-4. Zgłoś `sitemap.xml` w Google Search Console.
+`animalsync.pl` jest zarejestrowana na aftermarket.pl i wskazuje na GitHub Pages (4 rekordy A, `www` jako CNAME na
+`ruminsky.github.io`). Plik `CNAME` w katalogu głównym musi zostać, bez niego domena przestanie działać.

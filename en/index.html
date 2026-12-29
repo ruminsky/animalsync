@@ -7,19 +7,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANIMALSYNC — animal communication, Animal Reiki, The Emotion Code</title>
 <meta name="description" content="ANIMALSYNC: a conversation with your animal, at a distance. Live and written-report animal communication sessions, Animal Reiki, The Emotion Code. Your animal has a voice.">
-<!-- podgląd roboczy: usuń tę linię po starcie na docelowej domenie -->
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://ruminsky.github.io/animalsync/en/">
-<link rel="alternate" hreflang="pl" href="https://ruminsky.github.io/animalsync/">
-<link rel="alternate" hreflang="en" href="https://ruminsky.github.io/animalsync/en/">
-<link rel="alternate" hreflang="x-default" href="https://ruminsky.github.io/animalsync/">
+<link rel="canonical" href="https://animalsync.pl/en/">
+<link rel="alternate" hreflang="pl" href="https://animalsync.pl/">
+<link rel="alternate" hreflang="en" href="https://animalsync.pl/en/">
+<link rel="alternate" hreflang="x-default" href="https://animalsync.pl/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ANIMALSYNC">
 <meta property="og:locale" content="en_US">
-<meta property="og:url" content="https://ruminsky.github.io/animalsync/en/">
+<meta property="og:url" content="https://animalsync.pl/en/">
 <meta property="og:title" content="ANIMALSYNC — Your animal has a voice">
 <meta property="og:description" content="Animal communication, Animal Reiki, The Emotion Code. A conversation in which the animal is heard.">
-<meta property="og:image" content="https://ruminsky.github.io/animalsync/assets/img/og.jpg">
+<meta property="og:image" content="https://animalsync.pl/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,7 +27,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://ruminsky.github.io/animalsync/#animalsync", "name": "ANIMALSYNC", "url": "https://ruminsky.github.io/animalsync/en/", "description": "ANIMALSYNC: a conversation with your animal, at a distance. Live and written-report animal communication sessions, Animal Reiki, The Emotion Code. Your animal has a voice.", "image": "https://ruminsky.github.io/animalsync/assets/img/og.jpg", "logo": "https://ruminsky.github.io/animalsync/apple-touch-icon.png", "email": "info.animalsync@gmail.com", "sameAs": ["https://www.facebook.com/profile.php?id=61597943396806", "https://www.instagram.com/animal.sync/"], "availableLanguage": ["pl", "en"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "ANIMALSYNC sessions", "itemListElement": [{% for s in site.data.oferta.sesje %}{% capture n %}{{ s.en.nazwa }}{% if s.en.akcent != blank %} {{ s.en.akcent }}{% endif %}{% endcapture %}{"@type": "Offer", "name": {{ n | jsonify }}, "price": "{{ s.cena_usd }}", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": {{ n | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}}, {"@type": "FAQPage", "mainEntity": [{% for q in site.data.faq.en %}{"@type": "Question", "name": {{ q.pytanie | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ q.odpowiedz | strip_html | normalize_whitespace | strip | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://animalsync.pl/#animalsync", "name": "ANIMALSYNC", "url": "https://animalsync.pl/en/", "description": "ANIMALSYNC: a conversation with your animal, at a distance. Live and written-report animal communication sessions, Animal Reiki, The Emotion Code. Your animal has a voice.", "image": "https://animalsync.pl/assets/img/og.jpg", "logo": "https://animalsync.pl/apple-touch-icon.png", "email": "info.animalsync@gmail.com", "sameAs": ["https://www.facebook.com/profile.php?id=61597943396806", "https://www.instagram.com/animal.sync/"], "availableLanguage": ["pl", "en"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "ANIMALSYNC sessions", "itemListElement": [{% for s in site.data.oferta.sesje %}{% capture n %}{{ s.en.nazwa }}{% if s.en.akcent != blank %} {{ s.en.akcent }}{% endif %}{% endcapture %}{"@type": "Offer", "name": {{ n | jsonify }}, "price": "{{ s.cena_usd }}", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": {{ n | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}}, {"@type": "FAQPage", "mainEntity": [{% for q in site.data.faq.en %}{"@type": "Question", "name": {{ q.pytanie | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ q.odpowiedz | strip_html | normalize_whitespace | strip | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#philosophy">Skip to content</a>
@@ -213,7 +211,7 @@
         <input type="hidden" name="_subject" value="New request from the ANIMALSYNC website (EN)">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://ruminsky.github.io/animalsync/en/thank-you.html">
+        <input type="hidden" name="_next" value="https://animalsync.pl/en/thank-you.html">
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>Name<input name="Name" autocomplete="given-name" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
