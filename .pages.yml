@@ -43,7 +43,6 @@ components:
       - { name: wstep, label: Wstęp, type: text }
       - name: kroki
         label: Kroki na filmie
-        description: 'W miejscu **[MAIL]** strona sama wstawia link do Twojego adresu e-mail.'
         type: object
         list: { min: 1, max: 5, collapsible: { collapsed: true, summary: '{index}. {tytul}' } }
         fields:
@@ -132,9 +131,8 @@ content:
     type: group
     items:
       - name: strona_pl
-        label: Teksty po polsku
+        label: Teksty (PL)
         icon: PencilEdit01
-        description: Części strony są w tej samej kolejności co na stronie. Kliknij nazwę, żeby ją rozwinąć. Po zmianie kliknij **Save**; strona odświeży się w ciągu 1–2 minut.
         type: file
         path: _data/strona_pl.yml
         operations: false
@@ -151,9 +149,8 @@ content:
           - { name: przyciski, component: przyciski }
           - { name: google, component: google }
       - name: strona_en
-        label: Teksty po angielsku
+        label: Teksty (EN)
         icon: LanguageSkill
-        description: Ten sam układ co po polsku. Zmiana w jednym języku nie zmienia drugiego.
         type: file
         path: _data/strona_en.yml
         operations: false
@@ -162,7 +159,6 @@ content:
       - name: zdjecia_strony
         label: Zdjęcia w tle
         icon: Image02
-        description: Te same zdjęcia widać w wersji polskiej i angielskiej. Pierwszy ekran i film zmienia Arkadiusz, bo mają osobne kadry.
         type: file
         path: _data/zdjecia.yml
         operations: false
@@ -173,11 +169,10 @@ content:
           - { name: mozliwosci, label: Możliwości, component: tlo }
           - { name: o_mnie, label: O mnie, component: tlo }
           - { name: wyjasnienia, label: Wyjaśnienia, component: tlo }
-          - { name: kontakt, label: Kontakt (koniec strony), component: tlo }
+          - { name: kontakt, label: Kontakt (koniec strony), component: tlo, description: 'Zdjęcia są wspólne dla wersji polskiej i angielskiej. Pierwszy ekran i film zmienia Arkadiusz, bo mają osobne kadry.' }
       - name: dziekuje_pl
-        label: Podziękowanie po polsku
+        label: Podziękowanie (PL)
         icon: BubbleChatQuestion
-        description: Strona, którą klient widzi po wysłaniu formularza.
         type: file
         path: dziekuje.html
         format: yaml-frontmatter
@@ -185,13 +180,13 @@ content:
         site: { path: /dziekuje.html }
         fields: &podziekowanie
           - { name: layout, type: string, hidden: true }
-          - { name: tytul, label: Nagłówek, type: string, required: true }
+          - { name: tytul, label: Nagłówek, type: string, required: true, description: Tę stronę klient widzi po wysłaniu formularza. }
           - { name: druga, type: string, hidden: true }
           - { name: zdanie, label: Zdanie pod nagłówkiem, type: text }
           - { name: przycisk, label: Napis na przycisku, type: string }
           - { name: body, label: Tekst, component: krotki_tekst }
       - name: dziekuje_en
-        label: Podziękowanie po angielsku
+        label: Podziękowanie (EN)
         icon: BubbleChatQuestion
         type: file
         path: en/thank-you.html
@@ -207,7 +202,6 @@ content:
       - name: oferta
         label: Ceny, nazwy i bony
         icon: Tag01
-        description: Zmiana ceny lub nazwy trafia od razu na kartę, podstronę sesji i do formularza, po polsku i po angielsku.
         type: file
         path: _data/oferta.yml
         operations: false
@@ -217,7 +211,7 @@ content:
             label: Sesje
             description: Kliknij sesję, żeby ją rozwinąć. Kolejność na stronie zmienisz, przeciągając. Nową sesję dodaje Arkadiusz.
             type: object
-            list: { min: 6, max: 6, collapsible: { collapsed: true, summary: '{pl.nazwa} {pl.akcent}, {cena_pln} zł' } }
+            list: { min: 6, max: 6, collapsible: { collapsed: true, summary: '{pl.nazwa} {pl.akcent} · {cena_pln} zł' } }
             fields:
               - { name: id, type: string, hidden: true }
               - { name: cena_pln, label: Cena w zł, type: number, required: true }
@@ -239,9 +233,8 @@ content:
               - { name: usd, label: 'Kwota w $ (strona angielska)', type: number, required: true }
               - { name: eur, label: Kwota w € (strona angielska), type: number, required: true }
       - name: uslugi
-        label: Opisy sesji po polsku
+        label: Opisy sesji (PL)
         icon: File01
-        description: Dłuższe opisy, które klient czyta po kliknięciu „Więcej o tej sesji”.
         type: collection
         path: uslugi
         filename: '{primary}.html'
@@ -260,7 +253,7 @@ content:
           - { name: body, label: Treść, description: 'Heading 3 daje ramkę „dla kogo”, a cytat wyróżnione zdanie.', component: krotki_tekst }
           - { name: opis, label: Opis w Google, type: text, description: '1–2 zdania, do 155 znaków.' }
       - name: services
-        label: Opisy sesji po angielsku
+        label: Opisy sesji (EN)
         icon: File01
         type: collection
         path: en/services
@@ -279,7 +272,6 @@ content:
       - name: faq
         label: Wyjaśnienia
         icon: HelpCircle
-        description: Pytania i odpowiedzi ze strony głównej. Możesz dodawać, usuwać i przeciągać. Pamiętaj o drugim języku.
         type: file
         path: _data/faq.yml
         operations: false
@@ -303,9 +295,8 @@ content:
     type: group
     items:
       - name: regulamin_pl
-        label: Regulamin po polsku
+        label: Regulamin (PL)
         icon: LegalDocument01
-        description: Dokument prawny. Zanim zapiszesz zmianę, ustal ją z prawnikiem i popraw też wersję angielską.
         type: file
         path: regulamin.html
         format: yaml-frontmatter
@@ -313,13 +304,12 @@ content:
         site: { path: /regulamin.html }
         fields: &dokument
           - { name: layout, type: string, hidden: true }
-          - { name: tytul, label: Tytuł, type: string, required: true }
+          - { name: tytul, label: Tytuł, type: string, required: true, description: 'Dokument prawny. Zanim zapiszesz zmianę, ustal ją z prawnikiem i popraw też wersję w drugim języku.' }
           - { name: druga, type: string, hidden: true }
           - { name: body, label: Treść, component: krotki_tekst }
       - name: regulamin_en
-        label: Regulamin po angielsku
+        label: Regulamin (EN)
         icon: LegalDocument01
-        description: Dokument prawny. Treść powinna zgadzać się z wersją polską.
         type: file
         path: en/terms.html
         format: yaml-frontmatter
@@ -327,9 +317,8 @@ content:
         site: { path: /en/terms.html }
         fields: *dokument
       - name: polityka_pl
-        label: Polityka prywatności po polsku
+        label: Polityka (PL)
         icon: LegalDocument01
-        description: Dokument prawny. Zanim zapiszesz zmianę, ustal ją z prawnikiem i popraw też wersję angielską.
         type: file
         path: polityka-prywatnosci.html
         format: yaml-frontmatter
@@ -337,9 +326,8 @@ content:
         site: { path: /polityka-prywatnosci.html }
         fields: *dokument
       - name: polityka_en
-        label: Polityka prywatności po angielsku
+        label: Polityka (EN)
         icon: LegalDocument01
-        description: Dokument prawny. Treść powinna zgadzać się z wersją polską.
         type: file
         path: en/privacy.html
         format: yaml-frontmatter
