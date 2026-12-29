@@ -1,100 +1,348 @@
-# Panel Pages CMS (app.pagescms.org) dla Kamili: ceny, sesje, Wyjaśnienia i podstrony sesji.
+# Panel Pages CMS (app.pagescms.org) dla Kamili. Tu są opisy pól i układ menu; treści leżą w _data, uslugi i en/services.
+settings:
+  config: false
+  site:
+    url: https://animalsync.pl
+
 media:
-  input: assets/img
-  output: assets/img
-content:
-  - name: oferta
-    label: Sesje, ceny i bony
-    type: file
-    path: _data/oferta.yml
-    format: yaml
+  - name: zdjecia
+    label: Zdjęcia
+    icon: Image01
+    input: assets/img
+    output: assets/img
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 2MB
+    rename: safe
+
+components:
+  krotki_tekst: &html { type: rich-text, options: { format: html, media: false } }
+  pierwszy_ekran:
+    label: 1. Pierwszy ekran
+    type: object
+    collapsible: { collapsed: true }
     fields:
-      - name: sesje
-        label: Sesje
+      - { name: naglowek, label: Duży napis, type: text, description: Enter przenosi słowa do nowej linii. }
+      - { name: zdanie, label: Zdanie pod napisem, type: text }
+      - { name: pasek, label: Hasła na przesuwającym się pasku, type: string, list: { min: 1, max: 6 } }
+  filozofia:
+    label: 2. Filozofia
+    type: object
+    collapsible: { collapsed: true }
+    fields:
+      - { name: naglowek, label: Nagłówek, type: string, required: true, description: Ten sam napis jest w menu. Najlepiej 1–3 słowa. }
+      - { name: zdanie, label: Zdanie pod nagłówkiem, type: text }
+      - { name: tekst, label: Tekst, component: krotki_tekst }
+      - { name: wyroznienie, label: Wyróżnione zdanie w środku tekstu, type: text, description: Puste pole znika ze strony. }
+      - { name: tekst_dalej, label: Dalszy tekst, component: krotki_tekst }
+  jak_to_dziala:
+    label: 3. Jak to działa
+    type: object
+    collapsible: { collapsed: true }
+    fields:
+      - { name: naglowek, label: Nagłówek, type: string, required: true, description: Ten sam napis jest w menu. Najlepiej 1–3 słowa. }
+      - { name: wstep, label: Wstęp, type: text }
+      - name: kroki
+        label: Kroki na filmie
+        description: 'W miejscu **[MAIL]** strona sama wstawia link do Twojego adresu e-mail.'
         type: object
-        list: true
+        list: { min: 1, max: 5, collapsible: { collapsed: true, summary: '{index}. {tytul}' } }
         fields:
-          - { name: id, type: string, hidden: true }
-          - { name: zdjecie, type: string, hidden: true }
-          - { name: strona_pl, type: string, hidden: true }
-          - { name: strona_en, type: string, hidden: true }
-          - { name: czas, label: Czas trwania, type: string, required: true }
-          - { name: cena_pln, label: Cena w zł, type: number, required: true }
-          - { name: cena_usd, label: Cena w $ (strona angielska), type: number, required: true }
-          - { name: cena_eur, label: Cena w € (strona angielska), type: number, required: true }
+          - { name: tytul, label: Tytuł kroku, type: string }
+          - { name: opis, label: Opis, type: text }
+  mozliwosci:
+    label: 4. Możliwości
+    type: object
+    collapsible: { collapsed: true }
+    fields:
+      - { name: naglowek, label: Nagłówek, type: string, required: true, description: 'Ten sam napis jest w menu. Karty sesji i ceny zmienisz w: Sesje i bony → Ceny, nazwy i bony.' }
+      - { name: wstep, label: Wstęp, type: text }
+      - { name: uwaga, label: Uwaga pod bonem, type: text, description: 'W miejscu **[WYJAŚNIENIA]** strona sama wstawia link do Wyjaśnień.' }
+      - { name: wiedziec_naglowek, label: Nagłówek listy „Dobrze wiedzieć”, type: string }
+      - { name: wiedziec, label: Punkty listy, type: string, list: { min: 1, max: 8 } }
+  bon:
+    label: 5. Bon podarunkowy (opis)
+    type: object
+    collapsible: { collapsed: true }
+    fields:
+      - { name: naglowek, label: Nagłówek, type: string }
+      - { name: tekst, label: Opis bonu, type: text, description: 'W miejscu **[KWOTY]** strona sama wstawia aktualne kwoty bonów.' }
+  o_mnie:
+    label: 6. O mnie
+    type: object
+    collapsible: { collapsed: true }
+    fields:
+      - { name: naglowek, label: Nagłówek, type: string, required: true, description: Ten sam napis jest w menu. Najlepiej 1–3 słowa. }
+      - { name: wstep, label: Tekst na zdjęciu, type: text }
+      - { name: zdanie, label: Pierwszy akapit (większa czcionka), type: text, description: Każde puste pole w tej części znika ze strony. }
+      - { name: przed_nauczycielami, label: Zdanie przed listą nauczycieli, type: text }
+      - { name: nauczyciele, label: Nauczyciele, type: text }
+      - { name: tekst, label: Tekst, component: krotki_tekst }
+      - { name: wyroznienie, label: Złote zdanie, type: text }
+      - { name: tekst_dalej, label: Dalszy tekst, component: krotki_tekst }
+      - { name: zakonczenie, label: Zakończenie, type: text }
+  wyjasnienia:
+    label: 7. Wyjaśnienia (nagłówek)
+    type: object
+    collapsible: { collapsed: true }
+    fields:
+      - { name: naglowek, label: Nagłówek, type: string, required: true, description: Ten sam napis jest w menu. Pytania i odpowiedzi mają osobną zakładkę po lewej. }
+  kontakt:
+    label: 8. Kontakt
+    type: object
+    collapsible: { collapsed: true }
+    fields:
+      - { name: haslo, label: Hasło nad formularzem, type: string }
+      - { name: naglowek, label: Nagłówek, type: string, required: true, description: Ten sam napis jest w menu. }
+      - { name: dopisek, label: Dopisek pod formularzem, type: text }
+  przyciski:
+    label: 9. Napisy na przyciskach
+    type: object
+    collapsible: { collapsed: true }
+    fields:
+      - { name: rozmowa, label: Główny przycisk, type: string, required: true }
+      - { name: sesja, label: Przycisk na karcie sesji, type: string, required: true }
+      - { name: wiecej, label: Link do opisu sesji, type: string, required: true }
+      - { name: bon, label: Przycisk przy bonie, type: string, required: true }
+      - { name: wyslij, label: Przycisk w formularzu, type: string, required: true }
+  google:
+    label: 10. Google i Facebook
+    type: object
+    collapsible: { collapsed: true }
+    fields:
+      - { name: tytul, label: Tytuł w Google, type: string, required: true, description: Do 60 znaków. }
+      - { name: opis, label: Opis w Google, type: text, description: '1–2 zdania, do 155 znaków.' }
+      - { name: fb_tytul, label: Tytuł linku na Facebooku, type: string }
+      - { name: fb_opis, label: Opis linku na Facebooku, type: text }
+  tlo:
+    type: object
+    fields:
+      - { name: komputer, label: Zdjęcie na komputer (poziome), type: image, required: true, description: 'Najlepiej 2400 × 1350 px, JPG lub WebP, najwyżej 2 MB.' }
+      - { name: telefon, label: Zdjęcie na telefon (pionowe), type: image, description: 'Najlepiej 1080 × 1920 px. Puste pole: telefon pokaże zdjęcie z komputera.' }
+  jezyk_sesji:
+    type: object
+    fields:
+      - { name: nazwa, label: Nazwa, type: string, required: true }
+      - { name: akcent, label: Wyróżniona końcówka nazwy, type: string, description: Może zostać pusta. }
+      - { name: formularz, label: Nazwa w formularzu, type: string, required: true }
+      - { name: lead, label: Jedno zdanie pod nazwą, type: text }
+
+content:
+  - name: strona_glowna
+    label: Strona główna
+    type: group
+    items:
+      - name: strona_pl
+        label: Teksty po polsku
+        icon: PencilEdit01
+        description: Części strony są w tej samej kolejności co na stronie. Kliknij nazwę, żeby ją rozwinąć. Po zmianie kliknij **Save**; strona odświeży się w ciągu 1–2 minut.
+        type: file
+        path: _data/strona_pl.yml
+        operations: false
+        site: { path: / }
+        fields: &strona
+          - { name: pierwszy_ekran, component: pierwszy_ekran }
+          - { name: filozofia, component: filozofia }
+          - { name: jak_to_dziala, component: jak_to_dziala }
+          - { name: mozliwosci, component: mozliwosci }
+          - { name: bon, component: bon }
+          - { name: o_mnie, component: o_mnie }
+          - { name: wyjasnienia, component: wyjasnienia }
+          - { name: kontakt, component: kontakt }
+          - { name: przyciski, component: przyciski }
+          - { name: google, component: google }
+      - name: strona_en
+        label: Teksty po angielsku
+        icon: LanguageSkill
+        description: Ten sam układ co po polsku. Zmiana w jednym języku nie zmienia drugiego.
+        type: file
+        path: _data/strona_en.yml
+        operations: false
+        site: { path: /en/ }
+        fields: *strona
+      - name: zdjecia_strony
+        label: Zdjęcia w tle
+        icon: Image02
+        description: Te same zdjęcia widać w wersji polskiej i angielskiej. Pierwszy ekran i film zmienia Arkadiusz, bo mają osobne kadry.
+        type: file
+        path: _data/zdjecia.yml
+        operations: false
+        site: { path: / }
+        fields:
+          - { name: filozofia, label: Filozofia, component: tlo }
+          - { name: jak_to_dziala, label: Jak to działa, component: tlo }
+          - { name: mozliwosci, label: Możliwości, component: tlo }
+          - { name: o_mnie, label: O mnie, component: tlo }
+          - { name: wyjasnienia, label: Wyjaśnienia, component: tlo }
+          - { name: kontakt, label: Kontakt (koniec strony), component: tlo }
+      - name: dziekuje_pl
+        label: Podziękowanie po polsku
+        icon: BubbleChatQuestion
+        description: Strona, którą klient widzi po wysłaniu formularza.
+        type: file
+        path: dziekuje.html
+        format: yaml-frontmatter
+        operations: false
+        site: { path: /dziekuje.html }
+        fields: &podziekowanie
+          - { name: layout, type: string, hidden: true }
+          - { name: tytul, label: Nagłówek, type: string, required: true }
+          - { name: druga, type: string, hidden: true }
+          - { name: zdanie, label: Zdanie pod nagłówkiem, type: text }
+          - { name: przycisk, label: Napis na przycisku, type: string }
+          - { name: body, label: Tekst, component: krotki_tekst }
+      - name: dziekuje_en
+        label: Podziękowanie po angielsku
+        icon: BubbleChatQuestion
+        type: file
+        path: en/thank-you.html
+        format: yaml-frontmatter
+        operations: false
+        site: { path: /en/thank-you.html }
+        fields: *podziekowanie
+
+  - name: sesje_i_bony
+    label: Sesje i bony
+    type: group
+    items:
+      - name: oferta
+        label: Ceny, nazwy i bony
+        icon: Tag01
+        description: Zmiana ceny lub nazwy trafia od razu na kartę, podstronę sesji i do formularza, po polsku i po angielsku.
+        type: file
+        path: _data/oferta.yml
+        operations: false
+        site: { path: / }
+        fields:
+          - name: sesje
+            label: Sesje
+            description: Kliknij sesję, żeby ją rozwinąć. Kolejność na stronie zmienisz, przeciągając. Nową sesję dodaje Arkadiusz.
+            type: object
+            list: { min: 6, max: 6, collapsible: { collapsed: true, summary: '{pl.nazwa} {pl.akcent}, {cena_pln} zł' } }
+            fields:
+              - { name: id, type: string, hidden: true }
+              - { name: cena_pln, label: Cena w zł, type: number, required: true }
+              - { name: cena_usd, label: 'Cena w $ (strona angielska)', type: number, required: true }
+              - { name: cena_eur, label: Cena w € (strona angielska), type: number, required: true }
+              - { name: czas, label: Czas trwania, type: string, required: true }
+              - { name: zdjecie, label: Zdjęcie na karcie (poziome), type: image, required: true }
+              - { name: strona_pl, type: string, hidden: true }
+              - { name: strona_en, type: string, hidden: true }
+              - { name: pl, label: Po polsku, component: jezyk_sesji }
+              - { name: en, label: Po angielsku, component: jezyk_sesji }
+          - name: bony
+            label: Bony kwotowe
+            description: Możesz dodać lub usunąć kwotę.
+            type: object
+            list: { min: 1, max: 10, collapsible: { collapsed: true, summary: 'Bon {pln} zł' } }
+            fields:
+              - { name: pln, label: Kwota w zł, type: number, required: true }
+              - { name: usd, label: 'Kwota w $ (strona angielska)', type: number, required: true }
+              - { name: eur, label: Kwota w € (strona angielska), type: number, required: true }
+      - name: uslugi
+        label: Opisy sesji po polsku
+        icon: File01
+        description: Dłuższe opisy, które klient czyta po kliknięciu „Więcej o tej sesji”.
+        type: collection
+        path: uslugi
+        filename: '{primary}.html'
+        format: yaml-frontmatter
+        subfolders: false
+        operations: false
+        site: { path: '/uslugi/{filename}' }
+        view: { primary: nazwa, fields: [zdjecie, nazwa] }
+        fields: &podstrona
+          - { name: layout, type: string, hidden: true }
+          - { name: sesja, type: string, hidden: true }
+          - { name: dodatek, type: string, hidden: true }
+          - { name: nazwa, label: Sesja, type: string, readonly: true, description: 'Nazwę, cenę i czas zmienisz w: Ceny, nazwy i bony.' }
+          - { name: zdjecie, label: Zdjęcie, type: image }
+          - { name: alt, label: Co jest na zdjęciu, type: string, description: Kilka słów dla Google i osób niewidomych. }
+          - { name: body, label: Treść, description: 'Heading 3 daje ramkę „dla kogo”, a cytat wyróżnione zdanie.', component: krotki_tekst }
+          - { name: opis, label: Opis w Google, type: text, description: '1–2 zdania, do 155 znaków.' }
+      - name: services
+        label: Opisy sesji po angielsku
+        icon: File01
+        type: collection
+        path: en/services
+        filename: '{primary}.html'
+        format: yaml-frontmatter
+        subfolders: false
+        operations: false
+        site: { path: '/en/services/{filename}' }
+        view: { primary: nazwa, fields: [zdjecie, nazwa] }
+        fields: *podstrona
+
+  - name: pytania
+    label: Pytania klientów
+    type: group
+    items:
+      - name: faq
+        label: Wyjaśnienia
+        icon: HelpCircle
+        description: Pytania i odpowiedzi ze strony głównej. Możesz dodawać, usuwać i przeciągać. Pamiętaj o drugim języku.
+        type: file
+        path: _data/faq.yml
+        operations: false
+        site: { path: / }
+        fields:
           - name: pl
             label: Po polsku
             type: object
-            fields:
-              - { name: nazwa, label: Nazwa, type: string, required: true }
-              - { name: akcent, label: Wyróżniona końcówka nazwy (może być pusta), type: string }
-              - { name: formularz, label: Nazwa w formularzu, type: string, required: true }
-              - { name: lead, label: Jedno zdanie pod nazwą, type: text }
+            list: { min: 1, collapsible: { collapsed: true, summary: '{index}. {pytanie}' } }
+            fields: &pytanie
+              - { name: pytanie, label: Pytanie, type: string, required: true }
+              - { name: odpowiedz, label: Odpowiedź, component: krotki_tekst }
           - name: en
             label: Po angielsku
             type: object
-            fields:
-              - { name: nazwa, label: Nazwa, type: string, required: true }
-              - { name: akcent, label: Wyróżniona końcówka nazwy (może być pusta), type: string }
-              - { name: formularz, label: Nazwa w formularzu, type: string, required: true }
-              - { name: lead, label: Jedno zdanie pod nazwą, type: text }
-      - name: bony
-        label: Bony kwotowe
-        type: object
-        list: true
-        fields:
-          - { name: pln, label: Kwota w zł, type: number, required: true }
-          - { name: usd, label: Kwota w $ (strona angielska), type: number, required: true }
-          - { name: eur, label: Kwota w € (strona angielska), type: number, required: true }
-  - name: faq
-    label: Wyjaśnienia (pytania i odpowiedzi)
-    type: file
-    path: _data/faq.yml
-    format: yaml
-    fields:
-      - name: pl
-        label: Po polsku
-        type: object
-        list: true
-        fields:
-          - { name: pytanie, label: Pytanie, type: string, required: true }
-          - { name: odpowiedz, label: Odpowiedź, type: rich-text, options: { format: html } }
-      - name: en
-        label: Po angielsku
-        type: object
-        list: true
-        fields:
-          - { name: pytanie, label: Pytanie, type: string, required: true }
-          - { name: odpowiedz, label: Odpowiedź, type: rich-text, options: { format: html } }
-  - name: uslugi
-    label: Podstrony sesji (PL)
-    type: collection
-    path: uslugi
-    filename: '{primary}.html'
-    format: yaml-frontmatter
-    subfolders: false
-    operations: false
-    fields:
-      - { name: layout, type: string, hidden: true }
-      - { name: sesja, type: string, hidden: true }
-      - { name: dodatek, type: string, hidden: true }
-      - { name: opis, label: Opis dla Google (1-2 zdania), type: text }
-      - { name: zdjecie, label: Zdjęcie, type: image }
-      - { name: alt, label: Co jest na zdjęciu (dla Google), type: string }
-      - { name: body, label: Treść, type: rich-text, options: { format: html } }
-  - name: services
-    label: Podstrony sesji (EN)
-    type: collection
-    path: en/services
-    filename: '{primary}.html'
-    format: yaml-frontmatter
-    subfolders: false
-    operations: false
-    fields:
-      - { name: layout, type: string, hidden: true }
-      - { name: sesja, type: string, hidden: true }
-      - { name: dodatek, type: string, hidden: true }
-      - { name: opis, label: Opis dla Google (1-2 zdania), type: text }
-      - { name: zdjecie, label: Zdjęcie, type: image }
-      - { name: alt, label: Co jest na zdjęciu (dla Google), type: string }
-      - { name: body, label: Treść, type: rich-text, options: { format: html } }
+            list: { min: 1, collapsible: { collapsed: true, summary: '{index}. {pytanie}' } }
+            fields: *pytanie
+
+  - name: dokumenty
+    label: Regulamin i polityka
+    type: group
+    items:
+      - name: regulamin_pl
+        label: Regulamin po polsku
+        icon: LegalDocument01
+        description: Dokument prawny. Zanim zapiszesz zmianę, ustal ją z prawnikiem i popraw też wersję angielską.
+        type: file
+        path: regulamin.html
+        format: yaml-frontmatter
+        operations: false
+        site: { path: /regulamin.html }
+        fields: &dokument
+          - { name: layout, type: string, hidden: true }
+          - { name: tytul, label: Tytuł, type: string, required: true }
+          - { name: druga, type: string, hidden: true }
+          - { name: body, label: Treść, component: krotki_tekst }
+      - name: regulamin_en
+        label: Regulamin po angielsku
+        icon: LegalDocument01
+        description: Dokument prawny. Treść powinna zgadzać się z wersją polską.
+        type: file
+        path: en/terms.html
+        format: yaml-frontmatter
+        operations: false
+        site: { path: /en/terms.html }
+        fields: *dokument
+      - name: polityka_pl
+        label: Polityka prywatności po polsku
+        icon: LegalDocument01
+        description: Dokument prawny. Zanim zapiszesz zmianę, ustal ją z prawnikiem i popraw też wersję angielską.
+        type: file
+        path: polityka-prywatnosci.html
+        format: yaml-frontmatter
+        operations: false
+        site: { path: /polityka-prywatnosci.html }
+        fields: *dokument
+      - name: polityka_en
+        label: Polityka prywatności po angielsku
+        icon: LegalDocument01
+        description: Dokument prawny. Treść powinna zgadzać się z wersją polską.
+        type: file
+        path: en/privacy.html
+        format: yaml-frontmatter
+        operations: false
+        site: { path: /en/privacy.html }
+        fields: *dokument

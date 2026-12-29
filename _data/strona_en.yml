@@ -1,0 +1,78 @@
+pierwszy_ekran:
+  naglowek: |-
+    Your animal
+    has a voice.
+  zdanie: |-
+    This is where its understanding
+    begins.
+  pasek:
+  - Animal communication
+  - Remote conversations with animals
+  - Individual sessions
+filozofia:
+  naglowek: Philosophy
+  zdanie: Every animal has a voice.
+  tekst: |-
+    <p>If it has a body, emotions, and a daily experience, it also has a perspective of its own. It has its own “yes” and its own “no.”</p>
+    <p>Its own way of experiencing the world, its own longings, fears, and attachments.</p>
+    <p>You can know a great deal about animals and never truly know the one you share your days and your silences with.</p>
+    <p>Interspecies communication, often simply called animal communication, grows from the belief that an animal’s experience is every bit as real as a human’s. It is a conversation in which the animal is heard, and their message is faithfully carried into human language.</p>
+    <p>The conversation is guided by an animal communicator, whose role is best captured by the metaphor of an interpreter.</p>
+  wyroznienie: Not an interpreter of words.
+  tekst_dalej: |-
+    <p>An interpreter of a perspective that exists beyond human assumptions. Of a world that has always been unfolding alongside yours.</p>
+    <p>ANIMALSYNC creates a place where an animal stops being the subject of guesswork and becomes a voice in the conversation. And the life you share begins to reveal itself from their side.</p>
+jak_to_dziala:
+  naglowek: How it unfolds
+  wstep: A conversation with an animal is multisensory and doesn’t require the animal to be physically present. It takes place at a distance, wherever you and your companion happen to be.
+  kroki:
+  - tytul: A message
+    opis: Every session begins with a brief exchange of emails at [MAIL].
+  - tytul: Format and time
+    opis: Together we settle on the format and the time.
+  - tytul: The conversation
+    opis: In a live session, you take part in the conversation and shape it together with us (via Zoom, Google Meet, WhatsApp, etc.). A session with a written report takes place without you, and you receive a carefully prepared account of how it unfolded.
+mozliwosci:
+  naglowek: Possibilities
+  wstep: Many moments in a shared life can lead to a conversation. Behavior that’s impossible to make sense of. A new member of the household, a move, illness, or old age. A decision that has to be made on an animal’s behalf. A goodbye. And sometimes simply curiosity about who this being you share your days with really is.
+  uwaga: ANIMALSYNC conversations are not a substitute for veterinary care. You’ll find more about this in the [WYJAŚNIENIA] section.
+  wiedziec_naglowek: Good to know
+  wiedziec:
+  - Payment is made in advance, and we confirm your booking once it’s received.
+  - You can reschedule or cancel free of charge up to 48 hours before your session.
+  - Before the conversation, take a few moments to settle and find a quiet spot, free from noise.
+bon:
+  naglowek: Gift voucher
+  tekst: A conversation with an animal can be a gift. An amount voucher ([KWOTY]) can be used toward any sessions, and a session voucher covers the full price of the session you choose. Once your order is paid, you receive a personalized PDF voucher with a unique code. The recipient contacts us, gives the code and books a time; with an amount voucher, any difference is paid when booking. The voucher is valid for 12 months.
+o_mnie:
+  naglowek: About
+  wstep: 'ANIMALSYNC was born of a fascination with what happens between a human and an animal: that intimate meeting of two languages describing the same world.'
+  zdanie: It grew through years of study, practice, and encounters with people who became my mentors and deepened my understanding of animal communication.
+  przed_nauczycielami: 'My intellectual and professional lineage traces back to the work and teaching of:'
+  nauczyciele: Linda Johns · Lynn McKenzie · Amelia Kinkade · Marcin Kalinowski · Aneta Szczepańska · Eleni Gkikakis
+  tekst: |-
+    <p>Working with several meta-senses at once comes naturally to me.</p>
+    <p>Images, sensations, emotions, words, memories, and other impressions can arise simultaneously, each adding another layer to the same message.</p>
+    <p>There is, however, one more line of knowledge that holds special meaning for me.</p>
+  wyroznienie: Animals themselves are my most remarkable teachers.
+  tekst_dalej: |-
+    <p>Each brings their own way of perceiving, expressing themselves, and relating to the world. My conversations with them keep refining the way I perceive, and remind me that true listening begins where assumptions end.</p>
+    <p>Over the years, their teaching has become part of how I work: with <strong>precision in every message</strong>, <strong>respect for the animal’s autonomy</strong>, and <strong>responsibility</strong> for what is passed on to the human.</p>
+  zakonczenie: When an animal cannot express their own needs, experiences, or boundaries, my role is to make sure their message comes through as faithfully as possible.
+wyjasnienia:
+  naglowek: Questions
+kontakt:
+  haslo: Your vibe attracts your tribe
+  naglowek: Contact
+  dopisek: Your message goes straight to my inbox via FormSubmit and is used only to arrange the session.
+przyciski:
+  rozmowa: Book a conversation
+  sesja: Book this session
+  wiecej: More about this session
+  bon: Order a voucher
+  wyslij: Send request
+google:
+  tytul: ANIMALSYNC — animal communication, Animal Reiki, The Emotion Code
+  opis: 'ANIMALSYNC: a conversation with your animal, at a distance. Live and written-report animal communication sessions, Animal Reiki, The Emotion Code. Your animal has a voice.'
+  fb_tytul: ANIMALSYNC — Your animal has a voice
+  fb_opis: Animal communication, Animal Reiki, The Emotion Code. A conversation in which the animal is heard.

@@ -1,12 +1,12 @@
 ---
 ---
-<!doctype html>
+{% assign t = site.data.strona_en %}{% assign z = site.data.zdjecia %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANIMALSYNC — animal communication, Animal Reiki, The Emotion Code</title>
-<meta name="description" content="ANIMALSYNC: a conversation with your animal, at a distance. Live and written-report animal communication sessions, Animal Reiki, The Emotion Code. Your animal has a voice.">
+<title>{{ t.google.tytul }}</title>
+<meta name="description" content="{{ t.google.opis | escape }}">
 <link rel="canonical" href="https://animalsync.pl/en/">
 <link rel="alternate" hreflang="pl" href="https://animalsync.pl/">
 <link rel="alternate" hreflang="en" href="https://animalsync.pl/en/">
@@ -15,9 +15,9 @@
 <meta property="og:site_name" content="ANIMALSYNC">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://animalsync.pl/en/">
-<meta property="og:title" content="ANIMALSYNC — Your animal has a voice">
-<meta property="og:description" content="Animal communication, Animal Reiki, The Emotion Code. A conversation in which the animal is heard.">
-<meta property="og:image" content="https://animalsync.pl/assets/img/og.jpg">
+<meta property="og:title" content="{{ t.google.fb_tytul | escape }}">
+<meta property="og:description" content="{{ t.google.fb_opis | escape }}">
+<meta property="og:image" content="https://animalsync.pl/assets/techniczne/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/style.css">
 <script>document.documentElement.classList.add('js')</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://animalsync.pl/#animalsync", "name": "ANIMALSYNC", "url": "https://animalsync.pl/en/", "description": "ANIMALSYNC: a conversation with your animal, at a distance. Live and written-report animal communication sessions, Animal Reiki, The Emotion Code. Your animal has a voice.", "image": "https://animalsync.pl/assets/img/og.jpg", "logo": "https://animalsync.pl/apple-touch-icon.png", "email": "info.animalsync@gmail.com", "sameAs": ["https://www.facebook.com/profile.php?id=61597943396806", "https://www.instagram.com/animal.sync/"], "availableLanguage": ["pl", "en"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "ANIMALSYNC sessions", "itemListElement": [{% for s in site.data.oferta.sesje %}{% capture n %}{{ s.en.nazwa }}{% if s.en.akcent != blank %} {{ s.en.akcent }}{% endif %}{% endcapture %}{"@type": "Offer", "name": {{ n | jsonify }}, "price": "{{ s.cena_usd }}", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": {{ n | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}}, {"@type": "FAQPage", "mainEntity": [{% for q in site.data.faq.en %}{"@type": "Question", "name": {{ q.pytanie | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ q.odpowiedz | strip_html | normalize_whitespace | strip | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://animalsync.pl/#animalsync", "name": "ANIMALSYNC", "url": "https://animalsync.pl/en/", "description": {{ t.google.opis | jsonify }}, "image": "https://animalsync.pl/assets/techniczne/og.jpg", "logo": "https://animalsync.pl/apple-touch-icon.png", "email": "info.animalsync@gmail.com", "sameAs": ["https://www.facebook.com/profile.php?id=61597943396806", "https://www.instagram.com/animal.sync/"], "availableLanguage": ["pl", "en"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "ANIMALSYNC sessions", "itemListElement": [{% for s in site.data.oferta.sesje %}{% capture n %}{{ s.en.nazwa }}{% if s.en.akcent and s.en.akcent != '' %} {{ s.en.akcent }}{% endif %}{% endcapture %}{"@type": "Offer", "name": {{ n | jsonify }}, "price": "{{ s.cena_usd }}", "priceCurrency": "USD", "itemOffered": {"@type": "Service", "name": {{ n | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}}, {"@type": "FAQPage", "mainEntity": [{% for q in site.data.faq.en %}{"@type": "Question", "name": {{ q.pytanie | jsonify }}, "acceptedAnswer": {"@type": "Answer", "text": {{ q.odpowiedz | strip_html | normalize_whitespace | strip | jsonify }}}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#philosophy">Skip to content</a>
@@ -37,12 +37,7 @@
   <a class="lang-m" href="../" lang="pl" hreflang="pl">PL</a>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
   <nav class="nav" id="menu" aria-label="Main">
-    <a href="#philosophy">Philosophy</a>
-    <a href="#how-it-unfolds">How it unfolds</a>
-    <a href="#possibilities">Possibilities</a>
-    <a href="#about">About</a>
-    <a href="#questions">Questions</a>
-    <a class="btn" href="#contact">Contact</a>
+    {% include menu_en.html home='' %}
     <a class="lang" href="../" lang="pl" hreflang="pl">PL</a>
   </nav>
 </header>
@@ -50,41 +45,33 @@
 <main>
 <section class="hero">
   <picture>
-    <source media="(max-aspect-ratio: 1/1)" srcset="../assets/img/hero-pion-720.webp 720w, ../assets/img/hero-pion.webp 1080w" sizes="100vw">
-    <source media="(min-aspect-ratio: 8/5)" srcset="../assets/img/hero-szeroki-1440.webp 1440w, ../assets/img/hero-szeroki.webp 2560w" sizes="100vw">
-    <img class="hero-img" src="../assets/img/hero.webp" srcset="../assets/img/hero-1200.webp 1200w, ../assets/img/hero.webp 2400w" sizes="100vw"
+    <source media="(max-aspect-ratio: 1/1)" srcset="../assets/techniczne/hero-pion-720.webp 720w, ../assets/techniczne/hero-pion.webp 1080w" sizes="100vw">
+    <source media="(min-aspect-ratio: 8/5)" srcset="../assets/techniczne/hero-szeroki-1440.webp 1440w, ../assets/techniczne/hero-szeroki.webp 2560w" sizes="100vw">
+    <img class="hero-img" src="../assets/techniczne/hero.webp" srcset="../assets/techniczne/hero-1200.webp 1200w, ../assets/techniczne/hero.webp 2400w" sizes="100vw"
        alt="A woman tenderly hugging a dog; in front of them, glass letters spelling ANIMALSYNC filled with ferns" width="2400" height="1600" fetchpriority="high">
   </picture>
   <div class="hero-text">
-    <h1 class="blur-in">Your animal<br>has a voice.</h1>
-    <p class="blur-in d2">This is where its understanding<br>begins.</p>
+    <h1 class="blur-in">{{ t.pierwszy_ekran.naglowek | strip | newline_to_br }}</h1>
+    <p class="blur-in d2">{{ t.pierwszy_ekran.zdanie | strip | newline_to_br }}</p>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Animal communication</span><span>Remote conversations with animals</span><span>Individual sessions</span>
-    <span>Animal communication</span><span>Remote conversations with animals</span><span>Individual sessions</span>
-    <span>Animal communication</span><span>Remote conversations with animals</span><span>Individual sessions</span>
-    <span>Animal communication</span><span>Remote conversations with animals</span><span>Individual sessions</span>
+    {% for i in (1..4) %}{% for h in t.pierwszy_ekran.pasek %}<span>{{ h }}</span>{% endfor %}{% endfor %}
   </div>
 </div>
 
 <section class="filozofia photo" id="philosophy">
-  <picture><source media="(max-width: 900px)" srcset="../assets/img/filozofia-pion-720.webp 720w, ../assets/img/filozofia-pion.webp 1080w" sizes="100vw"><img class="bg" src="../assets/img/filozofia.webp" srcset="../assets/img/filozofia-900.webp 900w, ../assets/img/filozofia.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" width="2400" height="1351"></picture>
+  {% include foto.html z=z.filozofia root='../' szer='2400' wys='1351' klasa='bg' %}
   <div class="wrap">
     <div class="col">
-      <h2 class="reveal">Philosophy</h2>
-      <p class="lead reveal">Every animal has a voice.</p>
+      <h2 class="reveal">{{ t.filozofia.naglowek }}</h2>
+      <p class="lead reveal">{{ t.filozofia.zdanie | strip | newline_to_br }}</p>
       <div class="reveal">
-        <p>If it has a body, emotions, and a daily experience, it also has a perspective of its own. It has its own “yes” and its own “no.”</p>
-        <p>Its own way of experiencing the world, its own longings, fears, and attachments.</p>
-        <p>You can know a great deal about animals and never truly know the one you share your days and your silences with.</p>
-        <p>Interspecies communication, often simply called animal communication, grows from the belief that an animal’s experience is every bit as real as a human’s. It is a conversation in which the animal is heard, and their message is faithfully carried into human language.</p>
-        <p>The conversation is guided by an animal communicator, whose role is best captured by the metaphor of an interpreter.</p>
-        <p class="accent">Not an interpreter of words.</p>
-        <p>An interpreter of a perspective that exists beyond human assumptions. Of a world that has always been unfolding alongside yours.</p>
-        <p>ANIMALSYNC creates a place where an animal stops being the subject of guesswork and becomes a voice in the conversation. And the life you share begins to reveal itself from their side.</p>
+        {{ t.filozofia.tekst }}
+        {% if t.filozofia.wyroznienie and t.filozofia.wyroznienie != '' %}<p class="accent">{{ t.filozofia.wyroznienie | strip | newline_to_br }}</p>{% endif %}
+        {{ t.filozofia.tekst_dalej }}
       </div>
     </div>
   </div>
@@ -94,23 +81,22 @@
 
 <section id="how-it-unfolds">
   <div class="banner photo">
-    <picture><source media="(max-width: 900px)" srcset="../assets/img/jak-to-dziala-pion-720.webp 720w, ../assets/img/jak-to-dziala-pion.webp 1080w" sizes="100vw"><img class="bg" src="../assets/img/jak-to-dziala.webp" srcset="../assets/img/jak-to-dziala-900.webp 900w, ../assets/img/jak-to-dziala.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" width="2400" height="1351"></picture>
+    {% include foto.html z=z.jak_to_dziala root='../' szer='2400' wys='1351' klasa='bg' %}
     <div class="wrap"><div class="col">
-    <h2 class="reveal">How it unfolds</h2>
-    <p class="intro reveal">A conversation with an animal is multisensory and doesn’t require the animal to be physically present. It takes place at a distance, wherever you and your companion happen to be.</p>
+    <h2 class="reveal">{{ t.jak_to_dziala.naglowek }}</h2>
+    <p class="intro reveal">{{ t.jak_to_dziala.wstep | strip | newline_to_br }}</p>
     </div></div>
   </div>
   <div class="seam" aria-hidden="true"></div>
   <div class="steps-area">
-    <video class="steps-bg" muted loop playsinline preload="none" aria-hidden="true" poster="../assets/img/jak-wideo.webp" data-poster-pion="../assets/img/jak-wideo-pion.webp" data-src="../assets/video/jak-wideo.mp4" data-src-pion="../assets/video/jak-wideo-pion.mp4"></video>
+    <video class="steps-bg" muted loop playsinline preload="none" aria-hidden="true" poster="../assets/techniczne/jak-wideo.webp" data-poster-pion="../assets/techniczne/jak-wideo-pion.webp" data-src="../assets/video/jak-wideo.mp4" data-src-pion="../assets/video/jak-wideo-pion.mp4"></video>
   <div class="wrap">
     <div class="glass">
     <ol class="steps">
-      <li class="reveal"><h3>A message</h3><p>Every session begins with a brief exchange of emails at <a href="mailto:info.animalsync@gmail.com">info.animalsync@gmail.com</a>.</p></li>
-      <li class="reveal d1"><h3>Format and time</h3><p>Together we settle on the format and the time.</p></li>
-      <li class="reveal d2"><h3>The conversation</h3><p>In a live session, you take part in the conversation and shape it together with us (via Zoom, Google Meet, WhatsApp, etc.). A session with a written report takes place without you, and you receive a carefully prepared account of how it unfolded.</p></li>
+      {% for k in t.jak_to_dziala.kroki %}<li class="reveal{% if forloop.index0 > 0 %} d{{ forloop.index0 }}{% endif %}"><h3>{{ k.tytul }}</h3><p>{{ k.opis | strip | newline_to_br | replace: '[MAIL]', '<a href="mailto:info.animalsync@gmail.com">info.animalsync@gmail.com</a>' }}</p></li>
+      {% endfor %}
     </ol>
-    <p class="cta reveal"><a class="btn btn-dark" href="#contact">Book a conversation</a></p>
+    <p class="cta reveal"><a class="btn btn-dark" href="#contact">{{ t.przyciski.rozmowa }}</a></p>
     </div>
   </div>
   </div>
@@ -119,10 +105,10 @@
 <div class="seam" aria-hidden="true"></div>
 <section class="mozliwosci" id="possibilities">
   <div class="banner photo right">
-    <picture><source media="(max-width: 900px)" srcset="../assets/img/mozliwosci-pion-720.webp 720w, ../assets/img/mozliwosci-pion.webp 1080w" sizes="100vw"><img class="bg" src="../assets/img/mozliwosci.webp" srcset="../assets/img/mozliwosci-900.webp 900w, ../assets/img/mozliwosci.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" width="2400" height="1351"></picture>
+    {% include foto.html z=z.mozliwosci root='../' szer='2400' wys='1351' klasa='bg' %}
     <div class="wrap"><div class="col">
-    <h2 class="reveal">Possibilities</h2>
-    <p class="intro reveal">Many moments in a shared life can lead to a conversation. Behavior that’s impossible to make sense of. A new member of the household, a move, illness, or old age. A decision that has to be made on an animal’s behalf. A goodbye. And sometimes simply curiosity about who this being you share your days with really is.</p>
+    <h2 class="reveal">{{ t.mozliwosci.naglowek }}</h2>
+    <p class="intro reveal">{{ t.mozliwosci.wstep | strip | newline_to_br }}</p>
     </div></div>
   </div>
   <div class="wrap">
@@ -131,31 +117,30 @@
       <article class="card reveal{% if m == 1 %} d1{% elsif m == 2 %} d2{% endif %}">
         <img src="../{{ s.zdjecie }}" alt="" loading="lazy" decoding="async" width="800" height="450">
         <div class="card-body">
-          <h3>{{ s.en.nazwa }}{% if s.en.akcent != blank %} <span>{{ s.en.akcent }}</span>{% endif %}</h3>
+          <h3>{{ s.en.nazwa }}{% if s.en.akcent and s.en.akcent != '' %} <span>{{ s.en.akcent }}</span>{% endif %}</h3>
           <p class="card-lead">{{ s.en.lead }}</p>
-          <a class="more-link" href="{{ s.strona_en | remove: 'en/' }}">More about this session</a>
+          <a class="more-link" href="{{ s.strona_en | remove: 'en/' }}">{{ t.przyciski.wiecej }}</a>
           <p class="meta"><span>{{ s.czas }} · online</span><span class="price">${{ s.cena_usd }} / €{{ s.cena_eur }}</span></p>
-          <a class="btn btn-dark card-cta" href="#contact" data-sesja="{{ s.en.formularz }} — ${{ s.cena_usd }} / €{{ s.cena_eur }}">Book this session</a>
+          <a class="btn btn-dark card-cta" href="#contact" data-sesja="{{ s.en.formularz }} — ${{ s.cena_usd }} / €{{ s.cena_eur }}">{{ t.przyciski.sesja }}</a>
         </div>
       </article>
 {% endfor %}
     </div>
 
     <div class="voucher reveal">
-      <h3>Gift voucher</h3>
-      <p>A conversation with an animal can be a gift. An amount voucher ({% for b in site.data.oferta.bony %}${{ b.usd }} / €{{ b.eur }}{% if forloop.rindex == 2 %} or {% elsif forloop.rindex > 2 %}, {% endif %}{% endfor %}) can be used toward any sessions, and a session voucher covers the full price of the session you choose. Once your order is paid, you receive a personalized PDF voucher with a unique code. The recipient contacts us, gives the code and books a time; with an amount voucher, any difference is paid when booking. The voucher is valid for 12 months.</p>
-      <p><a class="btn btn-dark" href="#contact" data-sesja="Gift voucher — ${{ site.data.oferta.bony.first.usd }} / €{{ site.data.oferta.bony.first.eur }}">Order a voucher</a></p>
+      <h3>{{ t.bon.naglowek }}</h3>
+      <p>{% capture kwoty %}{% for b in site.data.oferta.bony %}${{ b.usd }} / €{{ b.eur }}{% if forloop.rindex == 2 %} or {% elsif forloop.rindex > 2 %}, {% endif %}{% endfor %}{% endcapture %}{{ t.bon.tekst | strip | newline_to_br | replace: '[KWOTY]', kwoty }}</p>
+      <p><a class="btn btn-dark" href="#contact" data-sesja="Gift voucher — ${{ site.data.oferta.bony.first.usd }} / €{{ site.data.oferta.bony.first.eur }}">{{ t.przyciski.bon }}</a></p>
     </div>
-    <p class="note reveal">ANIMALSYNC conversations are not a substitute for veterinary care. You’ll find more about this in the <a href="#questions">Questions</a> section.</p>
+    {% capture link %}<a href="#questions">{{ t.wyjasnienia.naglowek }}</a>{% endcapture %}<p class="note reveal">{{ t.mozliwosci.uwaga | strip | newline_to_br | replace: '[WYJAŚNIENIA]', link }}</p>
     <div class="facts reveal">
-      <h3>Good to know</h3>
+      <h3>{{ t.mozliwosci.wiedziec_naglowek }}</h3>
       <ul>
-        <li>Payment is made in advance, and we confirm your booking once it’s received.</li>
-        <li>You can reschedule or cancel free of charge up to 48 hours before your session.</li>
-        <li>Before the conversation, take a few moments to settle and find a quiet spot, free from noise.</li>
+        {% for p in t.mozliwosci.wiedziec %}<li>{{ p }}</li>
+        {% endfor %}
       </ul>
     </div>
-    <p class="cta reveal"><a class="btn btn-dark" href="#contact">Book a conversation</a></p>
+    <p class="cta reveal"><a class="btn btn-dark" href="#contact">{{ t.przyciski.rozmowa }}</a></p>
   </div>
 </section>
 
@@ -163,33 +148,30 @@
 <div class="seam" aria-hidden="true"></div>
 <section class="o-mnie" id="about">
   <div class="banner photo">
-    <picture><source media="(max-width: 900px)" srcset="../assets/img/o-mnie-pion-720.webp 720w, ../assets/img/o-mnie-pion.webp 1080w" sizes="100vw"><img class="bg" src="../assets/img/o-mnie.webp" srcset="../assets/img/o-mnie-900.webp 900w, ../assets/img/o-mnie.webp 2400w" sizes="100vw" alt="" loading="lazy" decoding="async" width="2400" height="1351"></picture>
+    {% include foto.html z=z.o_mnie root='../' szer='2400' wys='1351' klasa='bg' %}
     <div class="wrap"><div class="col">
-      <h2 class="reveal">About</h2>
-      <p class="reveal">ANIMALSYNC was born of a fascination with what happens between a human and an animal: that intimate meeting of two languages describing the same world.</p>
+      <h2 class="reveal">{{ t.o_mnie.naglowek }}</h2>
+      <p class="reveal">{{ t.o_mnie.wstep | strip | newline_to_br }}</p>
     </div></div>
   </div>
   <div class="wrap">
     <div class="reveal">
-      <p class="about-lead">It grew through years of study, practice, and encounters with people who became my mentors and deepened my understanding of animal communication.</p>
-      <p>My intellectual and professional lineage traces back to the work and teaching of:</p>
-      <p class="teachers">Linda Johns · Lynn McKenzie · Amelia Kinkade · Marcin Kalinowski · Aneta Szczepańska · Eleni Gkikakis</p>
-      <p>Working with several meta-senses at once comes naturally to me.</p>
-      <p>Images, sensations, emotions, words, memories, and other impressions can arise simultaneously, each adding another layer to the same message.</p>
-      <p>There is, however, one more line of knowledge that holds special meaning for me.</p>
-      <p class="about-pull">Animals themselves are my most remarkable teachers.</p>
-      <p>Each brings their own way of perceiving, expressing themselves, and relating to the world. My conversations with them keep refining the way I perceive, and remind me that true listening begins where assumptions end.</p>
-      <p>Over the years, their teaching has become part of how I work: with <strong>precision in every message</strong>, <strong>respect for the animal’s autonomy</strong>, and <strong>responsibility</strong> for what is passed on to the human.</p>
-      <p class="about-close">When an animal cannot express their own needs, experiences, or boundaries, my role is to make sure their message comes through as faithfully as possible.</p>
+      {% if t.o_mnie.zdanie and t.o_mnie.zdanie != '' %}<p class="about-lead">{{ t.o_mnie.zdanie | strip | newline_to_br }}</p>{% endif %}
+      {% if t.o_mnie.przed_nauczycielami and t.o_mnie.przed_nauczycielami != '' %}<p>{{ t.o_mnie.przed_nauczycielami | strip | newline_to_br }}</p>{% endif %}
+      {% if t.o_mnie.nauczyciele and t.o_mnie.nauczyciele != '' %}<p class="teachers">{{ t.o_mnie.nauczyciele | strip | newline_to_br }}</p>{% endif %}
+      {{ t.o_mnie.tekst }}
+      {% if t.o_mnie.wyroznienie and t.o_mnie.wyroznienie != '' %}<p class="about-pull">{{ t.o_mnie.wyroznienie | strip | newline_to_br }}</p>{% endif %}
+      {{ t.o_mnie.tekst_dalej }}
+      {% if t.o_mnie.zakonczenie and t.o_mnie.zakonczenie != '' %}<p class="about-close">{{ t.o_mnie.zakonczenie | strip | newline_to_br }}</p>{% endif %}
     </div>
   </div>
 </section>
 
 <div class="seam" aria-hidden="true"></div>
 <section class="wyjasnienia photo texture" id="questions">
-  <img class="bg" src="../assets/img/wyjasnienia.webp" srcset="../assets/img/wyjasnienia-900.webp 900w, ../assets/img/wyjasnienia.webp 1672w" sizes="100vw" alt="" loading="lazy" decoding="async" width="1672" height="941">
+  {% include foto.html z=z.wyjasnienia root='../' szer='1672' wys='941' klasa='bg' %}
   <div class="wrap">
-    <h2 class="reveal">Questions</h2>
+    <h2 class="reveal">{{ t.wyjasnienia.naglowek }}</h2>
     <div class="faq reveal">
 {% for q in site.data.faq.en %}
       <details><summary>{{ q.pytanie }}</summary><div class="ans">
@@ -202,11 +184,11 @@
 
 <div class="seam" aria-hidden="true"></div>
 <section class="kontakt" id="contact">
-  <picture class="kontakt-bg"><source media="(max-width: 900px)" srcset="../assets/img/finale-pion.webp"><img src="../assets/img/finale.webp" srcset="../assets/img/finale-900.webp 900w, ../assets/img/finale.webp 1376w" sizes="100vw" alt="" loading="lazy" decoding="async" width="1376" height="768"></picture>
-  <p class="vibe words" lang="en">Your vibe attracts your tribe</p>
+  {% include foto.html z=z.kontakt root='../' szer='1376' wys='768' ramka='kontakt-bg' %}
+  <p class="vibe words" lang="en">{{ t.kontakt.haslo }}</p>
   <div class="wrap">
     <div class="col">
-      <h2 class="reveal">Contact</h2>
+      <h2 class="reveal">{{ t.kontakt.naglowek }}</h2>
       <form class="form reveal" action="https://formsubmit.co/info.animalsync@gmail.com" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="_subject" value="New request from the ANIMALSYNC website (EN)">
         <input type="hidden" name="_template" value="table">
@@ -220,15 +202,15 @@
         <label>Photo of your animal (optional)<input type="file" name="attachment" accept="image/*" data-max="10" data-msg="The photo can be up to 10 MB."></label>
         <label>What would you like to talk about?<textarea name="Message" placeholder="Topics or questions, and times that suit you" required></textarea></label>
         <label class="check"><input type="checkbox" name="Consent" value="✓" required> <span>I accept the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</span></label>
-        <button class="btn btn-dark" type="submit">Send request</button>
-        <p class="form-note">Your message goes straight to my inbox via FormSubmit and is used only to arrange the session.</p>
+        <button class="btn btn-dark" type="submit">{{ t.przyciski.wyslij }}</button>
+        <p class="form-note">{{ t.kontakt.dopisek | strip | newline_to_br }}</p>
       </form>
     </div>
   </div>
 </section>
 
 </main>
-<a class="btn sticky-cta" href="#contact">Book a conversation</a>
+<a class="btn sticky-cta" href="#contact">{{ t.przyciski.rozmowa }}</a>
 
 <footer class="site-footer">
   <span>© 2026 ANIMALSYNC</span>

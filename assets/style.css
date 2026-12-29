@@ -127,8 +127,7 @@ section, .band { position: relative; }
 .banner.right .col { margin-left: auto; }
 .banner + .wrap { padding-top: clamp(1.5rem, 3vw, 3rem); }
 #jak-to-dziala .bg, #how-it-unfolds .bg { object-position: right 70%; }
-/* zdjęcie odbite: postacie po lewej, tekst po prawej */
-.mozliwosci .bg { object-position: right 45%; transform: scaleX(-1); }
+.mozliwosci .bg { object-position: left 45%; }
 .o-mnie .bg { object-position: right top; }
 .texture .bg { object-position: right center; }
 .texture::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(238, 240, 237, .35); }
@@ -431,7 +430,7 @@ body:has(.site-header.open) { overflow: hidden; }
   .steps-area .steps-bg { object-position: center 60%; }
   .glass { max-width: none; padding: 1.5rem 1.3rem; }
   .wyjasnienia .bg { object-position: center; }
-  .mozliwosci .bg { transform: none; }
+  .mozliwosci .bg { object-position: right 45%; }
   .kontakt { display: block; min-height: 0; }
   .kontakt .vibe { position: relative; padding: 5.5rem var(--pad) 0; text-shadow: 0 0 1.2rem rgba(253, 249, 240, .95), 0 0 .4rem rgba(253, 249, 240, .8); }
   .kontakt .wrap { padding-top: 48svh; }

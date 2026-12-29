@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ s.pl.nazwa }}{% if s.pl.akcent != blank %} {{ s.pl.akcent }}{% endif %} — ANIMALSYNC</title>
+<title>{{ s.pl.nazwa }}{% if s.pl.akcent and s.pl.akcent != '' %} {{ s.pl.akcent }}{% endif %} — ANIMALSYNC</title>
 <meta name="description" content="{{ page.opis | escape }}">
 <link rel="alternate" hreflang="pl" href="{{ s.strona_pl | remove: 'uslugi/' }}">
 <link rel="alternate" hreflang="en" href="../{{ s.strona_en }}">
@@ -18,17 +18,12 @@
   <a class="lang-m" href="../{{ s.strona_en }}" lang="en" hreflang="en">EN</a>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Zamknij">Menu</button>
   <nav class="nav" id="menu" aria-label="Główne">
-    <a href="../index.html#filozofia">Filozofia</a>
-    <a href="../index.html#jak-to-dziala">Jak to działa</a>
-    <a href="../index.html#mozliwosci">Możliwości</a>
-    <a href="../index.html#o-mnie">O mnie</a>
-    <a href="../index.html#wyjasnienia">Wyjaśnienia</a>
-    <a class="btn" href="../index.html#kontakt">Kontakt</a>
+    {% include menu_pl.html home='../index.html' %}
   </nav>
 </header>
 <main class="wrap">
 <p class="crumb"><a href="../index.html#mozliwosci">← Możliwości</a></p>
-<h1>{{ s.pl.nazwa }}{% if s.pl.akcent != blank %} <span>{{ s.pl.akcent }}</span>{% endif %}</h1>
+<h1>{{ s.pl.nazwa }}{% if s.pl.akcent and s.pl.akcent != '' %} <span>{{ s.pl.akcent }}</span>{% endif %}</h1>
 <p class="card-lead">{{ s.pl.lead }}</p>
 <img class="service-img" src="../{{ page.zdjecie }}" alt="{{ page.alt | escape }}" width="1200" height="675" decoding="async">
 {{ content }}

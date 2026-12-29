@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.tytul }} — ANIMALSYNC</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="legal">
+<header class="site-header solid">
+  <a class="brand" href="./">ANIMALSYNC</a>
+  <a class="lang-m" href="{{ page.druga }}" lang="pl" hreflang="pl">PL</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
+  <nav class="nav" id="menu" aria-label="Main">
+    {% include menu_en.html home='./' %}
+  </nav>
+</header>
+<main class="wrap">
+<h1>{{ page.tytul }}</h1>
+{% if page.zdanie and page.zdanie != '' %}<p class="lead">{{ page.zdanie }}</p>
+{% endif %}{{ content }}{% if page.przycisk and page.przycisk != '' %}<a class="btn btn-dark" href="./">{{ page.przycisk }}</a>
+{% endif %}</main>
+<footer class="site-footer">
+  <span>© 2026 ANIMALSYNC</span>
+  <nav aria-label="Footer">
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="./">Home</a>
+  </nav>
+</footer>
+<script src="../assets/main.js" defer></script>
+</body>
+</html>

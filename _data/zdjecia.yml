@@ -1,0 +1,18 @@
+filozofia:
+  komputer: assets/img/filozofia.webp
+  telefon: assets/img/filozofia-pion.webp
+jak_to_dziala:
+  komputer: assets/img/jak-to-dziala.webp
+  telefon: assets/img/jak-to-dziala-pion.webp
+mozliwosci:
+  komputer: assets/img/mozliwosci.webp
+  telefon: assets/img/mozliwosci-pion.webp
+o_mnie:
+  komputer: assets/img/o-mnie.webp
+  telefon: assets/img/o-mnie-pion.webp
+wyjasnienia:
+  komputer: assets/img/wyjasnienia.webp
+  telefon: null
+kontakt:
+  komputer: assets/img/finale.webp
+  telefon: assets/img/finale-pion.webp
