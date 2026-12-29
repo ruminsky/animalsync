@@ -10,7 +10,7 @@ Statyczna strona (HTML + CSS + odrobina JS, bez bibliotek i bez budowania).
 
 Podgląd: GitHub Pages (gałąź `main`, katalog główny).
 
-Formularz wysyła zgłoszenia przez FormSubmit na `animalsync@icloud.com`. Pierwsze wysłanie przychodzi jako
+Formularz wysyła zgłoszenia przez FormSubmit na `info.animalsync@gmail.com`. Pierwsze wysłanie przychodzi jako
 mail aktywacyjny od FormSubmit; trzeba w nim kliknąć „Activate”. Dopiero potem zgłoszenia trafiają do skrzynki.
 
 ## Start na docelowej domenie

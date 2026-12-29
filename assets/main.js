@@ -1,7 +1,7 @@
 // AnimalSync — nagłówek, menu mobilne, animacje przy przewijaniu. Bez bibliotek.
 const header = document.querySelector('.site-header');
 const hero = document.querySelector('.hero');
-const onScroll = () => header.classList.toggle('solid', !hero || scrollY > innerHeight * 0.5);
+const onScroll = () => header.classList.toggle('solid', !hero || scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
@@ -71,3 +71,9 @@ if (bgv) {
     }, { rootMargin: '300px' }).observe(bgv);
   }
 }
+
+// Facebook i Instagram: zakładki przy lewej krawędzi na każdej podstronie
+document.body.insertAdjacentHTML('beforeend', `<div class="social">
+  <a href="https://www.facebook.com/profile.php?id=61597943396806" rel="me" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.6c0-.9.2-1.3 1.4-1.3H17V2h-2.6C11.200 2 10 3.600 10 6.200v2.300H7.500V12H10v10h4V12h2.700l.4-3.500z"/></svg><span>Facebook</span></a>
+  <a href="https://www.instagram.com/animal.sync/" rel="me" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.200" cy="6.800" r=".6" fill="currentColor"/></svg><span>Instagram</span></a>
+</div>`);
