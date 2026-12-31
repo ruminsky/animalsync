@@ -8,6 +8,8 @@ sesje:
   cena_pln: 350
   cena_usd: 120
   cena_eur: 110
+  stripe_pl: ''
+  stripe_en: ''
   pl:
     nazwa: Sesja ANIMALSYNC
     akcent: na żywo
@@ -26,6 +28,8 @@ sesje:
   cena_pln: 390
   cena_usd: 160
   cena_eur: 150
+  stripe_pl: ''
+  stripe_en: ''
   pl:
     nazwa: Sesja ANIMALSYNC
     akcent: z raportem
@@ -44,6 +48,8 @@ sesje:
   cena_pln: 250
   cena_usd: 90
   cena_eur: 80
+  stripe_pl: ''
+  stripe_en: ''
   pl:
     nazwa: Animal Reiki
     akcent: ''
@@ -62,6 +68,8 @@ sesje:
   cena_pln: 390
   cena_usd: 150
   cena_eur: 140
+  stripe_pl: ''
+  stripe_en: ''
   pl:
     nazwa: Sesja ANIMALSYNC
     akcent: + Animal Reiki
@@ -80,6 +88,8 @@ sesje:
   cena_pln: 500
   cena_usd: 300
   cena_eur: 290
+  stripe_pl: ''
+  stripe_en: ''
   pl:
     nazwa: Sesja ANIMALSYNC
     akcent: + Kod Emocji
@@ -98,6 +108,8 @@ sesje:
   cena_pln: 350
   cena_usd: 120
   cena_eur: 110
+  stripe_pl: ''
+  stripe_en: ''
   pl:
     nazwa: Sesja
     akcent: kontynuacyjna
@@ -112,12 +124,20 @@ bony:
 - pln: 200
   usd: 55
   eur: 50
+  stripe_pl: ''
+  stripe_en: ''
 - pln: 400
   usd: 110
   eur: 100
+  stripe_pl: ''
+  stripe_en: ''
 - pln: 600
   usd: 165
   eur: 150
+  stripe_pl: ''
+  stripe_en: ''
 - pln: 900
   usd: 250
   eur: 225
+  stripe_pl: ''
+  stripe_en: ''

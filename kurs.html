@@ -1,6 +1,6 @@
 ---
 ---
-{% assign kurs = site.data.kurs %}{% capture f %}{{ kurs.nazwa }} — {{ kurs.cena_pln }} zł{% endcapture %}{% capture zapis %}index.html?sesja={{ f | url_encode }}#kontakt{% endcapture %}<!doctype html>
+{% assign kurs = site.data.kurs %}{% capture f %}{{ kurs.nazwa }} — {{ kurs.cena_pln }} zł{% endcapture %}{% capture zapis %}{% if kurs.stripe and kurs.stripe != '' %}{{ kurs.stripe }}{% else %}index.html?sesja={{ f | url_encode }}#kontakt{% endif %}{% endcapture %}<!doctype html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">

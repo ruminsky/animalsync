@@ -29,7 +29,7 @@
 {{ content }}
 <p class="meta"><span>{{ s.czas }} · online</span><span class="price">${{ s.cena_usd }} / €{{ s.cena_eur }}</span></p>
 {% if page.dodatek %}{{ page.dodatek }}
-{% endif %}{% capture f %}{{ s.en.formularz }} — ${{ s.cena_usd }} / €{{ s.cena_eur }}{% endcapture %}<p><a class="btn btn-dark" href="../?sesja={{ f | url_encode }}#contact">Book this session</a></p>
+{% endif %}{% capture f %}{{ s.en.formularz }} — ${{ s.cena_usd }} / €{{ s.cena_eur }}{% endcapture %}<p>{% if s.stripe_en and s.stripe_en != '' %}<a class="btn btn-dark" href="{{ s.stripe_en }}">{{ site.data.strona_en.przyciski.zaplac }}</a>{% else %}<a class="btn btn-dark" href="../?sesja={{ f | url_encode }}#contact">{{ site.data.strona_en.przyciski.sesja }}</a>{% endif %}</p>
 </main>
 <footer class="site-footer">
   <span>© 2026 ANIMALSYNC</span>

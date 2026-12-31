@@ -17,6 +17,9 @@ Formularz otwiera pocztę klienta z gotową wiadomością na `info.animalsync@gm
 przejściowe: FormSubmit, z którego strona korzystała, zniknął z internetu 30.12.2026. Po wyborze nowej usługi trzeba też
 poprawić dopisek pod formularzem i punkt 8 polityki prywatności (PL i EN).
 
+Płatności: linki Stripe wpisuje się w `_data/oferta.yml` (`stripe_pl`, `stripe_en`) i `_data/kurs.yml` (`stripe`) albo
+w panelu. Jest link, przycisk prowadzi do płatności; nie ma, do formularza. Cena na stronie i w Stripe zmienia się osobno.
+
 ## Panel
 
 Treści, ceny, zdjęcia i dokumenty edytuje się na https://app.pagescms.org (układ panelu: `.pages.yml`). Zapis w panelu od razu

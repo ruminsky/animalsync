@@ -121,7 +121,7 @@
           <p class="card-lead">{{ s.en.lead }}</p>
           <a class="more-link" href="{{ s.strona_en | remove: 'en/' }}">{{ t.przyciski.wiecej }}</a>
           <p class="meta"><span>{{ s.czas }} · online</span><span class="price">${{ s.cena_usd }} / €{{ s.cena_eur }}</span></p>
-          <a class="btn btn-dark card-cta" href="#contact" data-sesja="{{ s.en.formularz }} — ${{ s.cena_usd }} / €{{ s.cena_eur }}">{{ t.przyciski.sesja }}</a>
+          {% if s.stripe_en and s.stripe_en != '' %}<a class="btn btn-dark card-cta" href="{{ s.stripe_en }}">{{ t.przyciski.zaplac }}</a>{% else %}<a class="btn btn-dark card-cta" href="#contact" data-sesja="{{ s.en.formularz }} — ${{ s.cena_usd }} / €{{ s.cena_eur }}">{{ t.przyciski.sesja }}</a>{% endif %}
         </div>
       </article>
 {% endfor %}
@@ -130,7 +130,7 @@
     <div class="voucher reveal">
       <h3>{{ t.bon.naglowek }}</h3>
       <p>{% capture kwoty %}{% for b in site.data.oferta.bony %}${{ b.usd }} / €{{ b.eur }}{% if forloop.rindex == 2 %} or {% elsif forloop.rindex > 2 %}, {% endif %}{% endfor %}{% endcapture %}{{ t.bon.tekst | strip | newline_to_br | replace: '[KWOTY]', kwoty }}</p>
-      <p><a class="btn btn-dark" href="#contact" data-sesja="Gift voucher — ${{ site.data.oferta.bony.first.usd }} / €{{ site.data.oferta.bony.first.eur }}">{{ t.przyciski.bon }}</a></p>
+      <p>{% if site.data.oferta.bony.first.stripe_en and site.data.oferta.bony.first.stripe_en != '' %}{% for b in site.data.oferta.bony %}{% if b.stripe_en and b.stripe_en != '' %}<a class="btn btn-dark" href="{{ b.stripe_en }}">Voucher ${{ b.usd }} / €{{ b.eur }}</a> {% endif %}{% endfor %}{% else %}<a class="btn btn-dark" href="#contact" data-sesja="Gift voucher — ${{ site.data.oferta.bony.first.usd }} / €{{ site.data.oferta.bony.first.eur }}">{{ t.przyciski.bon }}</a>{% endif %}</p>
     </div>
     {% capture link %}<a href="#questions">{{ t.wyjasnienia.naglowek }}</a>{% endcapture %}<p class="note reveal">{{ t.mozliwosci.uwaga | strip | newline_to_br | replace: '[WYJAŚNIENIA]', link }}</p>
     <div class="facts reveal">

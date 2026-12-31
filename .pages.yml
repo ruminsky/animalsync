@@ -99,7 +99,8 @@ components:
     collapsible: { collapsed: true }
     fields:
       - { name: rozmowa, label: Główny przycisk, type: string, required: true }
-      - { name: sesja, label: Przycisk na karcie sesji, type: string, required: true }
+      - { name: sesja, label: Przycisk sesji prowadzący do formularza, type: string, required: true }
+      - { name: zaplac, label: Przycisk sesji prowadzący do płatności, type: string, required: true }
       - { name: wiecej, label: Link do opisu sesji, type: string, required: true }
       - { name: bon, label: Przycisk przy bonie, type: string, required: true }
       - { name: wyslij, label: Przycisk w formularzu, type: string, required: true }
@@ -217,6 +218,8 @@ content:
               - { name: cena_pln, label: Cena w zł, type: number, required: true }
               - { name: cena_usd, label: 'Cena w $ (strona angielska)', type: number, required: true }
               - { name: cena_eur, label: Cena w € (strona angielska), type: number, required: true }
+              - &stripe_pl { name: stripe_pl, label: Link do płatności Stripe (PL), type: string, description: Zmieniasz cenę? W Stripe trzeba utworzyć nowy link i wkleić go tutaj. Puste pole kieruje klienta do formularza. }
+              - &stripe_en { name: stripe_en, label: Link do płatności Stripe (EN), type: string }
               - { name: czas, label: Czas trwania, type: string, required: true }
               - { name: zdjecie, label: Zdjęcie na karcie (poziome), type: image, required: true }
               - { name: strona_pl, type: string, hidden: true }
@@ -232,6 +235,8 @@ content:
               - { name: pln, label: Kwota w zł, type: number, required: true }
               - { name: usd, label: 'Kwota w $ (strona angielska)', type: number, required: true }
               - { name: eur, label: Kwota w € (strona angielska), type: number, required: true }
+              - *stripe_pl
+              - *stripe_en
       - name: uslugi
         label: Opisy sesji (PL)
         icon: File01
@@ -279,6 +284,7 @@ content:
         fields:
           - { name: nazwa, label: Nazwa w formularzu, type: string, required: true }
           - { name: cena_pln, label: Cena w zł, type: number, required: true }
+          - { name: stripe, label: Link do płatności Stripe, type: string, description: Puste pole kieruje klienta do formularza. }
           - { name: start, label: Start, type: string, required: true, description: 'Na przykład „wkrótce” albo „2 marca 2027”.' }
           - { name: przycisk, label: Napis na przycisku, type: string, required: true }
           - { name: zdjecie, label: Zdjęcie u góry, component: tlo }

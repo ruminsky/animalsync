@@ -121,7 +121,7 @@
           <p class="card-lead">{{ s.pl.lead }}</p>
           <a class="more-link" href="{{ s.strona_pl }}">{{ t.przyciski.wiecej }}</a>
           <p class="meta"><span>{{ s.czas }} · online</span><span class="price">{{ s.cena_pln }} zł</span></p>
-          <a class="btn btn-dark card-cta" href="#kontakt" data-sesja="{{ s.pl.formularz }} — {{ s.cena_pln }} zł">{{ t.przyciski.sesja }}</a>
+          {% if s.stripe_pl and s.stripe_pl != '' %}<a class="btn btn-dark card-cta" href="{{ s.stripe_pl }}">{{ t.przyciski.zaplac }}</a>{% else %}<a class="btn btn-dark card-cta" href="#kontakt" data-sesja="{{ s.pl.formularz }} — {{ s.cena_pln }} zł">{{ t.przyciski.sesja }}</a>{% endif %}
         </div>
       </article>
 {% endfor %}
@@ -130,7 +130,7 @@
     <div class="voucher reveal">
       <h3>{{ t.bon.naglowek }}</h3>
       <p>{% capture kwoty %}{% for b in site.data.oferta.bony %}{{ b.pln }}{% if forloop.rindex == 2 %} lub {% elsif forloop.rindex > 2 %}, {% endif %}{% endfor %}{% endcapture %}{{ t.bon.tekst | strip | newline_to_br | replace: '[KWOTY]', kwoty }}</p>
-      <p><a class="btn btn-dark" href="#kontakt" data-sesja="Bon kwotowy — {{ site.data.oferta.bony.first.pln }} zł">{{ t.przyciski.bon }}</a></p>
+      <p>{% if site.data.oferta.bony.first.stripe_pl and site.data.oferta.bony.first.stripe_pl != '' %}{% for b in site.data.oferta.bony %}{% if b.stripe_pl and b.stripe_pl != '' %}<a class="btn btn-dark" href="{{ b.stripe_pl }}">Bon {{ b.pln }} zł</a> {% endif %}{% endfor %}{% else %}<a class="btn btn-dark" href="#kontakt" data-sesja="Bon kwotowy — {{ site.data.oferta.bony.first.pln }} zł">{{ t.przyciski.bon }}</a>{% endif %}</p>
     </div>
     {% capture link %}<a href="#wyjasnienia">{{ t.wyjasnienia.naglowek }}</a>{% endcapture %}<p class="note reveal">{{ t.mozliwosci.uwaga | strip | newline_to_br | replace: '[WYJAŚNIENIA]', link }}</p>
     <div class="facts reveal">
