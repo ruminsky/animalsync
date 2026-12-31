@@ -181,7 +181,7 @@ content:
         site: { path: /dziekuje.html }
         fields: &podziekowanie
           - { name: layout, type: string, hidden: true }
-          - { name: tytul, label: Nagłówek, type: string, required: true, description: Tę stronę klient widzi po wysłaniu formularza. }
+          - { name: tytul, label: Nagłówek, type: string, required: true, description: Tę stronę klient widzi po zapłaceniu. }
           - { name: druga, type: string, hidden: true }
           - { name: zdanie, label: Zdanie pod nagłówkiem, type: text }
           - { name: przycisk, label: Napis na przycisku, type: string }

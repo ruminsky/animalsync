@@ -126,11 +126,12 @@
       </article>
 {% endfor %}
     </div>
+    {% if site.data.oferta.sesje.first.stripe_pl and site.data.oferta.sesje.first.stripe_pl != '' %}{% include akceptacja_pl.html p='' %}{% endif %}
 
     <div class="voucher reveal">
       <h3>{{ t.bon.naglowek }}</h3>
       <p>{% capture kwoty %}{% for b in site.data.oferta.bony %}{{ b.pln }}{% if forloop.rindex == 2 %} lub {% elsif forloop.rindex > 2 %}, {% endif %}{% endfor %}{% endcapture %}{{ t.bon.tekst | strip | newline_to_br | replace: '[KWOTY]', kwoty }}</p>
-      <p>{% if site.data.oferta.bony.first.stripe_pl and site.data.oferta.bony.first.stripe_pl != '' %}{% for b in site.data.oferta.bony %}{% if b.stripe_pl and b.stripe_pl != '' %}<a class="btn btn-dark" href="{{ b.stripe_pl }}">Bon {{ b.pln }} zł</a> {% endif %}{% endfor %}{% else %}<a class="btn btn-dark" href="#kontakt" data-sesja="Bon kwotowy — {{ site.data.oferta.bony.first.pln }} zł">{{ t.przyciski.bon }}</a>{% endif %}</p>
+      <p>{% if site.data.oferta.bony.first.stripe_pl and site.data.oferta.bony.first.stripe_pl != '' %}{% for b in site.data.oferta.bony %}{% if b.stripe_pl and b.stripe_pl != '' %}<a class="btn btn-dark" href="{{ b.stripe_pl }}">Bon {{ b.pln }} zł</a> {% endif %}{% endfor %}</p><p class="pay-note">Bon na wybraną sesję zamówisz przyciskiem przy tej sesji. Przy płatności wybierz „Bon podarunkowy na tę sesję”.{% else %}<a class="btn btn-dark" href="#kontakt" data-sesja="Bon kwotowy — {{ site.data.oferta.bony.first.pln }} zł">{{ t.przyciski.bon }}</a>{% endif %}</p>
     </div>
     {% capture link %}<a href="#wyjasnienia">{{ t.wyjasnienia.naglowek }}</a>{% endcapture %}<p class="note reveal">{{ t.mozliwosci.uwaga | strip | newline_to_br | replace: '[WYJAŚNIENIA]', link }}</p>
     <div class="facts reveal">

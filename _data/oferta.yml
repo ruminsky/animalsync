@@ -8,8 +8,8 @@ sesje:
   cena_pln: 350
   cena_usd: 120
   cena_eur: 110
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/fZu00j8wpcLz4xa2bV7IY00
+  stripe_en: https://buy.stripe.com/aFacN57slbHv2p25o77IY0a
   pl:
     nazwa: Sesja ANIMALSYNC
     akcent: na żywo
@@ -28,8 +28,8 @@ sesje:
   cena_pln: 390
   cena_usd: 160
   cena_eur: 150
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/00w14n5kdh1P4xa3fZ7IY01
+  stripe_en: https://buy.stripe.com/fZu14nh2V9zn5Be17R7IY0b
   pl:
     nazwa: Sesja ANIMALSYNC
     akcent: z raportem
@@ -48,8 +48,8 @@ sesje:
   cena_pln: 250
   cena_usd: 90
   cena_eur: 80
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/9B6aEX9At26V7Jm6sb7IY02
+  stripe_en: https://buy.stripe.com/bJe7sL6oh6nbaVy5o77IY0c
   pl:
     nazwa: Animal Reiki
     akcent: ''
@@ -68,8 +68,8 @@ sesje:
   cena_pln: 390
   cena_usd: 150
   cena_eur: 140
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/00w14n8wpbHv9Ru4k37IY03
+  stripe_en: https://buy.stripe.com/dRm14n8wp8vj8NqbMv7IY0d
   pl:
     nazwa: Sesja ANIMALSYNC
     akcent: + Animal Reiki
@@ -88,8 +88,8 @@ sesje:
   cena_pln: 500
   cena_usd: 300
   cena_eur: 290
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/dRmfZhaEx6nbd3G8Aj7IY04
+  stripe_en: https://buy.stripe.com/7sY28rcMFaDr2p2dUD7IY0e
   pl:
     nazwa: Sesja ANIMALSYNC
     akcent: + Kod Emocji
@@ -108,8 +108,8 @@ sesje:
   cena_pln: 350
   cena_usd: 120
   cena_eur: 110
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/6oU28r13XaDr1kYdUD7IY05
+  stripe_en: https://buy.stripe.com/cNi6oH13XbHvaVy5o77IY0f
   pl:
     nazwa: Sesja
     akcent: kontynuacyjna
@@ -124,20 +124,20 @@ bony:
 - pln: 200
   usd: 55
   eur: 50
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/00w00j8wp9zn3t62bV7IY06
+  stripe_en: https://buy.stripe.com/14A8wP5kdbHv1kYdUD7IY0g
 - pln: 400
   usd: 110
   eur: 100
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/7sYeVd9AtbHv0gU8Aj7IY07
+  stripe_en: https://buy.stripe.com/9B6bJ1h2V12R2p2dUD7IY0h
 - pln: 600
   usd: 165
   eur: 150
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/dRm6oH13X26V2p26sb7IY08
+  stripe_en: https://buy.stripe.com/bJe3cvbIBcLz8NqbMv7IY0i
 - pln: 900
   usd: 250
   eur: 225
-  stripe_pl: ''
-  stripe_en: ''
+  stripe_pl: https://buy.stripe.com/7sYbJ16ohh1PfbO6sb7IY09
+  stripe_en: https://buy.stripe.com/5kQ14n5kd9znfbOdUD7IY0j

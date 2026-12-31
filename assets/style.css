@@ -329,7 +329,8 @@ summary::-webkit-details-marker { display: none; }
 .card-cta { align-self: flex-start; margin-top: 1.2rem; }
 .voucher { max-width: 46rem; margin: 3.5rem 0 0; padding-top: 2rem; border-top: 1px solid var(--line); }
 .voucher h3 { text-transform: uppercase; letter-spacing: .18em; font-size: clamp(1.05rem, 1.5vw, 1.3rem); font-weight: 500; color: var(--ink); margin-bottom: .9rem; }
-.voucher .btn { margin-top: .6rem; }
+.voucher .btn { margin: .6rem .6rem 0 0; }
+.pay-note { margin: 1.4rem 0 0; font-size: .9rem; color: var(--ink-soft); }
 .mozliwosci .facts { margin: 3rem 0 0; }
 
 /* ostatni ekran: grafika 12b i hasło */
