@@ -3,6 +3,7 @@
 Statyczna strona (HTML + CSS + odrobina JS, bez bibliotek), składana przez Jekyll na GitHub Pages.
 
 - `index.html` — wersja polska, `en/index.html` — wersja angielska
+- `kurs.html` — podstrona kursu (tylko PL), treść w `_data/kurs.yml`
 - `regulamin.html`, `polityka-prywatnosci.html` + tłumaczenia `en/terms.html`, `en/privacy.html`
 - `dziekuje.html`, `en/thank-you.html` (po wysłaniu formularza)
 - `_data/` — treści z panelu: teksty strony głównej (`strona_pl.yml`, `strona_en.yml`), zdjęcia w tle, sesje i ceny, Wyjaśnienia
@@ -12,8 +13,9 @@ Statyczna strona (HTML + CSS + odrobina JS, bez bibliotek), składana przez Jeky
 
 Podgląd: GitHub Pages (gałąź `main`, katalog główny).
 
-Formularz wysyła zgłoszenia przez FormSubmit na `info.animalsync@gmail.com`. Pierwsze wysłanie przychodzi jako
-mail aktywacyjny od FormSubmit; trzeba w nim kliknąć „Activate”. Dopiero potem zgłoszenia trafiają do skrzynki.
+Formularz otwiera pocztę klienta z gotową wiadomością na `info.animalsync@gmail.com` (`assets/main.js`). To rozwiązanie
+przejściowe: FormSubmit, z którego strona korzystała, zniknął z internetu 30.12.2026. Po wyborze nowej usługi trzeba też
+poprawić dopisek pod formularzem i punkt 8 polityki prywatności (PL i EN).
 
 ## Panel
 

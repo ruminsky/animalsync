@@ -189,20 +189,15 @@
   <div class="wrap">
     <div class="col">
       <h2 class="reveal">{{ t.kontakt.naglowek }}</h2>
-      <form class="form reveal" action="https://formsubmit.co/info.animalsync@gmail.com" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="_subject" value="Nowe zgłoszenie ze strony ANIMALSYNC">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://animalsync.pl/dziekuje.html">
-        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form class="form reveal" action="mailto:info.animalsync@gmail.com" method="post" enctype="text/plain" data-temat="Zgłoszenie ze strony ANIMALSYNC">
         <label>Imię<input name="Imię" autocomplete="given-name" required></label>
         <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
-        <label>Rodzaj sesji<select name="Sesja">{% for s in site.data.oferta.sesje %}<option>{{ s.pl.formularz }} — {{ s.cena_pln }} zł</option>{% endfor %}<optgroup label="Bony podarunkowe">{% for b in site.data.oferta.bony %}<option>Bon kwotowy — {{ b.pln }} zł</option>{% endfor %}{% for s in site.data.oferta.sesje %}<option>Bon: {{ s.pl.formularz }} — {{ s.cena_pln }} zł</option>{% endfor %}</optgroup><option>Jeszcze nie wiem</option></select></label>
+        <label>Sesja, bon lub kurs<select name="Sesja">{% for s in site.data.oferta.sesje %}<option>{{ s.pl.formularz }} — {{ s.cena_pln }} zł</option>{% endfor %}<optgroup label="Bony podarunkowe">{% for b in site.data.oferta.bony %}<option>Bon kwotowy — {{ b.pln }} zł</option>{% endfor %}{% for s in site.data.oferta.sesje %}<option>Bon: {{ s.pl.formularz }} — {{ s.cena_pln }} zł</option>{% endfor %}</optgroup><option>{{ site.data.kurs.nazwa }} — {{ site.data.kurs.cena_pln }} zł</option><option>Jeszcze nie wiem</option></select></label>
         <label>Twoje zwierzę: imię, gatunek, wiek<input name="Zwierzę" placeholder="np. Luna, kotka, 7 lat"></label>
-        <label>Zdjęcie zwierzęcia (nieobowiązkowe)<input type="file" name="attachment" accept="image/*" data-max="10" data-msg="Zdjęcie może mieć najwyżej 10 MB."></label>
         <label>O czym chcesz porozmawiać?<textarea name="Wiadomość" placeholder="Tematy lub pytania i dogodne terminy" required></textarea></label>
         <label class="check"><input type="checkbox" name="Zgoda" value="✓" required> <span>Akceptuję <a href="regulamin.html">Regulamin</a> i <a href="polityka-prywatnosci.html">Politykę prywatności</a>.</span></label>
         <button class="btn btn-dark" type="submit">{{ t.przyciski.wyslij }}</button>
+        <div class="form-po" role="status" hidden><p>W twojej poczcie otworzyła się gotowa wiadomość. Wyślij ją, a jeśli chcesz, dołącz zdjęcie zwierzęcia. Nic się nie otworzyło? Skopiuj treść i wyślij ją na <a href="mailto:info.animalsync@gmail.com">info.animalsync@gmail.com</a>.</p><button class="btn btn-dark" type="button" data-ok="Skopiowano">Kopiuj treść</button></div>
         <p class="form-note">{{ t.kontakt.dopisek | strip | newline_to_br }}</p>
       </form>
     </div>

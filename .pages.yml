@@ -265,6 +265,89 @@ content:
         view: { primary: nazwa, fields: [nazwa, zdjecie] }
         fields: *podstrona
 
+  - name: kurs_grupa
+    label: Kurs
+    type: group
+    items:
+      - name: kurs
+        label: Kurs (teksty i cena)
+        icon: Book02
+        type: file
+        path: _data/kurs.yml
+        operations: false
+        site: { path: /kurs.html }
+        fields:
+          - { name: nazwa, label: Nazwa w formularzu, type: string, required: true }
+          - { name: cena_pln, label: Cena w zł, type: number, required: true }
+          - { name: start, label: Start, type: string, required: true, description: 'Na przykład „wkrótce” albo „2 marca 2027”.' }
+          - { name: przycisk, label: Napis na przycisku, type: string, required: true }
+          - { name: zdjecie, label: Zdjęcie u góry, component: tlo }
+          - name: poczatek
+            label: 1. Początek strony
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: nad_tytulem, label: Mały napis nad tytułem, type: string }
+              - { name: tytul, label: Tytuł, type: text, required: true }
+              - { name: podtytul, label: Podtytuł, type: text }
+              - { name: haslo, label: Złote hasło nad przyciskiem, type: string, description: Puste pole znika ze strony. }
+              - { name: wstep, label: Wstęp, component: krotki_tekst }
+          - name: narada
+            label: 2. Narada bez głównego zainteresowanego
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: naglowek, label: Nagłówek, type: string, required: true }
+              - { name: tekst, label: Tekst, component: krotki_tekst }
+          - name: dla_kogo
+            label: 3. Dla kogo
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: naglowek, label: Nagłówek, type: string, required: true }
+              - { name: punkty, label: Punkty listy, type: text, list: { min: 1, max: 10 } }
+              - { name: dopisek, label: Zdanie pod listą, type: text }
+          - name: program
+            label: 4. Program
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: naglowek, label: Nagłówek, type: string, required: true }
+              - name: tygodnie
+                label: Tygodnie
+                type: object
+                list: { min: 1, max: 12, collapsible: { collapsed: true, summary: '{index}. {tytul}' } }
+                fields: &tytul_opis
+                  - { name: tytul, label: Tytuł, type: string, required: true }
+                  - { name: opis, label: Opis, type: text }
+          - name: co_dostajesz
+            label: 5. Co dostajesz
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: naglowek, label: Nagłówek, type: string, required: true }
+              - name: punkty
+                label: Kafelki
+                type: object
+                list: { min: 1, max: 12, collapsible: { collapsed: true, summary: '{tytul}' } }
+                fields: *tytul_opis
+          - name: czego_nie
+            label: 6. Czego tu nie będzie
+            type: object
+            collapsible: { collapsed: true }
+            fields: &naglowek_tekst
+              - { name: naglowek, label: Nagłówek, type: string, required: true }
+              - { name: tekst, label: Tekst, type: text }
+          - { name: prowadzi, label: 7. Kto prowadzi, type: object, collapsible: { collapsed: true }, fields: *naglowek_tekst }
+          - { name: zakonczenie, label: 8. Zdanie na końcu, type: text }
+          - name: google
+            label: 9. Google i Facebook
+            type: object
+            collapsible: { collapsed: true }
+            fields:
+              - { name: tytul, label: Tytuł w Google, type: string, required: true, description: Do 60 znaków. }
+              - { name: opis, label: Opis w Google, type: text, description: '1–2 zdania, do 155 znaków.' }
+
   - name: pytania
     label: Pytania klientów
     type: group

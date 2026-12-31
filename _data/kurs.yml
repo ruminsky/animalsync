@@ -1,0 +1,68 @@
+nazwa: Kurs komunikacji międzygatunkowej
+cena_pln: 2498
+start: wkrótce
+przycisk: Zapisz się na kurs
+zdjecie:
+  komputer: assets/img/kurs.webp
+  telefon: assets/img/kurs-pion.webp
+poczatek:
+  nad_tytulem: Kurs komunikacji międzygatunkowej ANIMALSYNC · na żywo, online
+  tytul: Gryzie? Szczeka? Omija kuwetę? Przegadaj to z nim.
+  podtytul: Kurs, na którym nauczysz się rozwiązywać trudności ze zwierzętami rozmową.
+  haslo: 5 tygodni do samodzielnego dialogu
+  wstep: >-
+    <p>Do tej pory w twoim domu obowiązywała jedna wersja wydarzeń: twoja. Że kot obraził się o przeprowadzkę. Że koń ma coś do przyczepy. Że pies wybacza wszystko. Ich samych nikt nie zapytał.</p>
+    <p>My pytamy zawodowo. W ANIMALSYNC mamy za sobą ponad 300 rozmów ze zwierzętami z całego świata, wszystkie prowadzone w imieniu opiekunów. Na tym kursie uczymy, jak obyć się bez nas.</p>
+narada:
+  naglowek: Narada bez głównego zainteresowanego
+  tekst: >-
+    <p>O twoim zwierzęciu rozmawiasz z weterynarzem, trenerem, rodziną i panią ze sklepu zoologicznego. Każdy ma teorię. Ono ma informacje z pierwszej ręki.</p>
+    <p>Na kursie uczysz się po nie sięgać: najpierw słuchasz, jak rozmawiamy my, potem ćwiczysz krok po kroku, a w piątym tygodniu rozmawiasz samodzielnie. Od tej chwili, gdy przestajecie się rozumieć, nie musisz zgadywać. Mówisz, co ci przeszkadza, dowiadujesz się, skąd się to bierze, i szukacie wyjścia, które odpowiada obu stronom.</p>
+    <p>Do rozmowy nie trzeba zresztą kłopotów. Możesz zapytać psa, które miejsce na waszej trasie jest jego ulubionym i dlaczego akurat ten krzak. Kota, co myśli o twojej pracy z domu. Konia, z kim chce stać na padoku i jak mu się z tobą jeździ. Królika, czy ten drugi to przyjaciel, czy tylko współlokator. Psa ze schroniska, jakie imię nosił wcześniej. Osiemnastoletnią kotkę, czego jej teraz najbardziej potrzeba. Albo kogokolwiek z nich: jaki ty jesteś, gdy nikt inny nie patrzy.</p>
+dla_kogo:
+  naglowek: Dla kogo
+  punkty:
+    - Dla tych, którym dobrze się żyje ze swoim zwierzęciem i chcą wreszcie poznać jego zdanie.
+    - Dla opiekunów, którym skończyły się porady, a trudność została.
+    - Dla tych, którzy mają wrażenie, że w ich domu od lat trwają kalambury i tylko jedna strona zna rozwiązanie. Nie ta ludzka.
+    - Dla pracujących ze zwierzętami w stajni, schronisku, gabinecie, hotelu.
+    - Dla sceptyków, którzy przyszli tu przyłapać nas na bzdurze. Miejsca w pierwszym rzędzie trzymamy specjalnie dla Was. I pytania z najwyższej półki.
+  dopisek: Doświadczenia nie potrzebujesz. Własnego zwierzęcia też nie.
+program:
+  naglowek: Program
+  tygodnie:
+    - tytul: Cisza, od której zaczyna się rozmowa
+      opis: Ze zwierzęciem można rozmawiać o wszystkim. Ale w zagadanej głowie nie dojdzie do głosu.
+    - tytul: Rozwijanie percepcji i odbiór informacji
+      opis: Odkrywasz własny sposób odbioru. I to, że zwierzę może ci odmówić.
+    - tytul: Anatomia rozmowy
+      opis: Jak ją zacząć, poprowadzić i zakończyć, żeby obie strony chciały do niej wrócić.
+    - tytul: Druga strona konfliktu
+      opis: Gryzienie, szczekanie i kuweta w wersji oskarżonego. Od przyczyny w stronę rozwiązania.
+    - tytul: Twój dialog
+      opis: Ty, zwierzę i rozmowa na żywo. Prowadzisz ją samodzielnie.
+co_dostajesz:
+  naglowek: Co dostajesz
+  punkty:
+    - tytul: 5 tygodni na żywo, online
+      opis: Bez wychodzenia z domu, kot może patrzeć.
+    - tytul: Rozmowę na twoich oczach w każdym module
+      opis: Widzisz tę pracę od środka, prowadzi ją komunikator międzygatunkowy.
+    - tytul: Własną rozmowę 1:1 ze zwierzęciem
+      opis: Z informacją zwrotną od jego opiekuna i od komunikatora.
+    - tytul: Grupę bezterminowo
+      opis: Kurs się kończy, wy rozmawiacie dalej.
+    - tytul: Komplet materiałów i ćwiczeń
+      opis: Do samodzielnej praktyki.
+    - tytul: "Bonus: ponad 300 nieoczywistych pytań do zwierząt"
+      opis: Prosto z naszej praktyki. Bo o miskę każdy umie zapytać.
+czego_nie:
+  naglowek: Czego tu nie będzie
+  tekst: Komend, tresury ani behawiorystyki. Będzie rozmówca, który odpowiada po swojemu i nie zawsze tak, jak liczysz.
+prowadzi:
+  naglowek: Kto prowadzi
+  tekst: Założycielka ANIMALSYNC, certyfikowany komunikator międzygatunkowy.
+zakonczenie: Miska pełna, spacer był, a on dalej patrzy. Za 5 tygodni zapytasz, o co chodzi.
+google:
+  tytul: Kurs komunikacji międzygatunkowej online — ANIMALSYNC
+  opis: Kurs na żywo, online. W 5 tygodni nauczysz się rozmawiać ze zwierzętami i rozwiązywać trudności rozmową, bez tresury.

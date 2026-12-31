@@ -35,11 +35,24 @@ if (sticky && hero && contact) {
   new IntersectionObserver(([e]) => { atContact = e.isIntersecting; update(); }).observe(contact);
 }
 
-// zdjęcie w formularzu: limit rozmiaru z komunikatem w języku strony
-document.querySelectorAll('input[type="file"][data-max]').forEach((input) => input.addEventListener('change', () => {
-  const tooBig = [...input.files].some((f) => f.size > input.dataset.max * 1048576);
-  input.setCustomValidity(tooBig ? input.dataset.msg : '');
-}));
+// formularz otwiera pocztę klienta z gotową wiadomością
+// shortcut: bez załącznika i zależnie od programu pocztowego (FormSubmit zniknął 30.12.2026); wymienić po wyborze usługi formularzy
+const form = document.querySelector('.form');
+if (form) {
+  const po = form.querySelector('.form-po');
+  let tresc = '';
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    tresc = [...new FormData(form)].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\r\n');
+    location.href = `${form.action}?subject=${encodeURIComponent(form.dataset.temat)}&body=${encodeURIComponent(tresc)}`;
+    po.hidden = false;
+  });
+  po.querySelector('button').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    await navigator.clipboard.writeText(tresc);
+    b.textContent = b.dataset.ok;
+  });
+}
 
 // delikatne światło podążające za kursorem na kartach
 document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermove', (e) => {

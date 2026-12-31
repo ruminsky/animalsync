@@ -1,0 +1,120 @@
+---
+---
+{% assign kurs = site.data.kurs %}{% capture f %}{{ kurs.nazwa }} — {{ kurs.cena_pln }} zł{% endcapture %}{% capture zapis %}index.html?sesja={{ f | url_encode }}#kontakt{% endcapture %}<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ kurs.google.tytul }}</title>
+<meta name="description" content="{{ kurs.google.opis | escape }}">
+<link rel="canonical" href="https://animalsync.pl/kurs.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ANIMALSYNC">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://animalsync.pl/kurs.html">
+<meta property="og:title" content="{{ kurs.poczatek.tytul | escape }}">
+<meta property="og:description" content="{{ kurs.google.opis | escape }}">
+<meta property="og:image" content="https://animalsync.pl/{{ kurs.zdjecie.komputer }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#232523">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="kurs">
+<a class="skip" href="#program">Przejdź do programu</a>
+<header class="site-header solid">
+  <a class="brand" href="index.html">ANIMALSYNC</a>
+  <a class="lang-m" href="en/" lang="en" hreflang="en">EN</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Zamknij">Menu</button>
+  <nav class="nav" id="menu" aria-label="Główne">
+    {% include menu_pl.html home='index.html' %}
+    <a class="lang" href="en/" lang="en" hreflang="en">EN</a>
+  </nav>
+</header>
+
+<main>
+<section class="banner photo right">
+  {% include foto.html z=kurs.zdjecie szer='2400' wys='1350' klasa='bg' %}
+  <div class="wrap"><div class="col">
+    <p class="eyebrow">{{ kurs.poczatek.nad_tytulem }}</p>
+    <h1>{{ kurs.poczatek.tytul | strip | newline_to_br }}</h1>
+    <p>{{ kurs.poczatek.podtytul | strip | newline_to_br }}</p>
+    {% if kurs.poczatek.haslo and kurs.poczatek.haslo != '' %}<p class="kurs-haslo">{{ kurs.poczatek.haslo }}</p>{% endif %}
+    <p><a class="btn" href="{{ zapis }}">{{ kurs.przycisk }}</a></p>
+  </div></div>
+</section>
+
+<div class="seam" aria-hidden="true"></div>
+<section class="wrap">
+  <div class="kurs-wstep reveal">{{ kurs.poczatek.wstep }}</div>
+  <div class="kurs-dwa">
+    <div class="reveal">
+      <h2>{{ kurs.narada.naglowek }}</h2>
+      {{ kurs.narada.tekst }}
+    </div>
+    <div class="facts reveal">
+      <h2>{{ kurs.dla_kogo.naglowek }}</h2>
+      <ul>
+        {% for p in kurs.dla_kogo.punkty %}<li>{{ p }}</li>
+        {% endfor %}
+      </ul>
+      {% if kurs.dla_kogo.dopisek and kurs.dla_kogo.dopisek != '' %}<p class="accent">{{ kurs.dla_kogo.dopisek }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<div class="seam" aria-hidden="true"></div>
+<section class="kurs-ciemne" id="program">
+  <div class="wrap">
+    <h2 class="reveal">{{ kurs.program.naglowek }}</h2>
+    <ol class="kurs-program">
+      {% for t in kurs.program.tygodnie %}<li class="reveal"><h3>{{ t.tytul }}</h3><p>{{ t.opis }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<div class="seam" aria-hidden="true"></div>
+<section class="wrap">
+  <h2 class="reveal">{{ kurs.co_dostajesz.naglowek }}</h2>
+  <ul class="kurs-karty">
+    {% for p in kurs.co_dostajesz.punkty %}<li class="reveal"><h3>{{ p.tytul }}</h3><p>{{ p.opis }}</p></li>
+    {% endfor %}
+  </ul>
+  <div class="kurs-dwa">
+    <div class="reveal">
+      <h2>{{ kurs.czego_nie.naglowek }}</h2>
+      <p>{{ kurs.czego_nie.tekst | strip | newline_to_br }}</p>
+    </div>
+    <div class="reveal">
+      <h2>{{ kurs.prowadzi.naglowek }}</h2>
+      <p>{{ kurs.prowadzi.tekst | strip | newline_to_br }}</p>
+    </div>
+  </div>
+</section>
+
+<div class="seam" aria-hidden="true"></div>
+<section class="kurs-ciemne kurs-koniec">
+  <div class="wrap reveal">
+    <p class="lead">{{ kurs.zakonczenie | strip | newline_to_br }}</p>
+    <p class="kurs-cena">{{ kurs.cena_pln }} zł</p>
+    <p>Start: {{ kurs.start }}</p>
+    <p><a class="btn" href="{{ zapis }}">{{ kurs.przycisk }}</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 ANIMALSYNC</span>
+  <nav aria-label="Stopka">
+    <a href="regulamin.html">Regulamin</a>
+    <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+    <a href="index.html">Strona główna</a>
+  </nav>
+</footer>
+<script src="assets/main.js" defer></script>
+</body>
+</html>
